@@ -1,0 +1,428 @@
+[
+  {
+    "date": "2026-12-18",
+    "meals": [
+      {
+        "slot": null,
+        "kind": "soup",
+        "name": "slepičí s bulgurem a tofu",
+        "originalName": "slepičí s bulgurem a tofu",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 6,
+            "name": "Sójové boby"
+          },
+          {
+            "code": 7,
+            "name": "Mléko"
+          },
+          {
+            "code": 9,
+            "name": "Celer"
+          }
+        ]
+      },
+      {
+        "slot": 1,
+        "kind": "main",
+        "name": "masová směs po dalmatinsku, těstoviny",
+        "originalName": "masová směs po dalmatinsku, těstoviny   výdej 10.30-12.30 hod.",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-04",
+    "meals": [
+      {
+        "slot": null,
+        "kind": "soup",
+        "name": "čočková",
+        "originalName": "čočková",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 7,
+            "name": "Mléko"
+          },
+          {
+            "code": 9,
+            "name": "Celer"
+          },
+          {
+            "code": 12,
+            "name": "Oxid siřičitý a siřičitany"
+          }
+        ]
+      },
+      {
+        "slot": 1,
+        "kind": "main",
+        "name": "bramborové knedlíky maštěné uzeným masem a cibulkou, kysané zelí",
+        "originalName": "bramborové knedlíky maštěné uzeným masem a cibulkou, kysané zelí",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 12,
+            "name": "Oxid siřičitý a siřičitany"
+          }
+        ]
+      },
+      {
+        "slot": null,
+        "kind": "supplement",
+        "name": "nápoje, jablko",
+        "originalName": "nápoje, jablko",
+        "allergens": [
+          {
+            "code": 7,
+            "name": "Mléko"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-05",
+    "meals": [
+      {
+        "slot": null,
+        "kind": "soup",
+        "name": "bramborová",
+        "originalName": "bramborová",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 7,
+            "name": "Mléko"
+          },
+          {
+            "code": 9,
+            "name": "Celer"
+          },
+          {
+            "code": 12,
+            "name": "Oxid siřičitý a siřičitany"
+          }
+        ]
+      },
+      {
+        "slot": 1,
+        "kind": "main",
+        "name": "kuskus s kuřecím masem a zeleninou",
+        "originalName": "kuskus s kuřecím masem a zeleninou",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 3,
+            "name": "Vejce"
+          },
+          {
+            "code": 12,
+            "name": "Oxid siřičitý a siřičitany"
+          }
+        ]
+      },
+      {
+        "slot": 2,
+        "kind": "main",
+        "name": "zapečená pohanka",
+        "originalName": "zapečená pohanka",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 3,
+            "name": "Vejce"
+          },
+          {
+            "code": 12,
+            "name": "Oxid siřičitý a siřičitany"
+          }
+        ]
+      },
+      {
+        "slot": null,
+        "kind": "supplement",
+        "name": "nápoje, salát",
+        "originalName": "nápoje, salát",
+        "allergens": [
+          {
+            "code": 7,
+            "name": "Mléko"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-06",
+    "meals": [
+      {
+        "slot": null,
+        "kind": "soup",
+        "name": "hovězí s kapáním",
+        "originalName": "hovězí s kapáním",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 3,
+            "name": "Vejce"
+          },
+          {
+            "code": 7,
+            "name": "Mléko"
+          },
+          {
+            "code": 9,
+            "name": "Celer"
+          }
+        ]
+      },
+      {
+        "slot": 1,
+        "kind": "main",
+        "name": "tilápie po americku, brambory",
+        "originalName": "tilápie po americku, brambory",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 4,
+            "name": "Ryby"
+          },
+          {
+            "code": 10,
+            "name": "Hořčice"
+          },
+          {
+            "code": 12,
+            "name": "Oxid siřičitý a siřičitany"
+          }
+        ]
+      },
+      {
+        "slot": 2,
+        "kind": "main",
+        "name": "houbový karbanátek, brambory,ratatouille s cizrnou",
+        "originalName": "houbový karbanátek, brambory,ratatouille s cizrnou",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 3,
+            "name": "Vejce"
+          },
+          {
+            "code": 7,
+            "name": "Mléko"
+          },
+          {
+            "code": 12,
+            "name": "Oxid siřičitý a siřičitany"
+          }
+        ]
+      },
+      {
+        "slot": null,
+        "kind": "supplement",
+        "name": "nápoje, ovocná miska",
+        "originalName": "nápoje, ovocná miska",
+        "allergens": [
+          {
+            "code": 7,
+            "name": "Mléko"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-07",
+    "meals": [
+      {
+        "slot": null,
+        "kind": "soup",
+        "name": "s masovou rýží",
+        "originalName": "s masovou rýží",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 3,
+            "name": "Vejce"
+          },
+          {
+            "code": 7,
+            "name": "Mléko"
+          },
+          {
+            "code": 9,
+            "name": "Celer"
+          },
+          {
+            "code": 12,
+            "name": "Oxid siřičitý a siřičitany"
+          }
+        ]
+      },
+      {
+        "slot": 1,
+        "kind": "main",
+        "name": "celozrnné těstoviny s pečeným květákem a červenou kapii, sypané čedarem",
+        "originalName": "celozrnné těstoviny s pečeným květákem a červenou kapii, sypané čedarem",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 7,
+            "name": "Mléko"
+          },
+          {
+            "code": 12,
+            "name": "Oxid siřičitý a siřičitany"
+          }
+        ]
+      },
+      {
+        "slot": 2,
+        "kind": "main",
+        "name": "bílá fazole s vepřovým masem a kysaným zelím",
+        "originalName": "bílá fazole s vepřovým masem a kysaným zelím",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          }
+        ]
+      },
+      {
+        "slot": null,
+        "kind": "supplement",
+        "name": "nápoje, salát",
+        "originalName": "nápoje, salát",
+        "allergens": [
+          {
+            "code": 7,
+            "name": "Mléko"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-01-08",
+    "meals": [
+      {
+        "slot": null,
+        "kind": "soup",
+        "name": "kapustová se sojovými boby",
+        "originalName": "kapustová se sojovými boby",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 6,
+            "name": "Sójové boby"
+          },
+          {
+            "code": 7,
+            "name": "Mléko"
+          },
+          {
+            "code": 9,
+            "name": "Celer"
+          }
+        ]
+      },
+      {
+        "slot": 1,
+        "kind": "main",
+        "name": "holandský řízek, bramborová kaše",
+        "originalName": "holandský řízek, bramborová kaše",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 3,
+            "name": "Vejce"
+          },
+          {
+            "code": 7,
+            "name": "Mléko"
+          }
+        ]
+      },
+      {
+        "slot": 2,
+        "kind": "main",
+        "name": "svítek s povidlovou omáčkou",
+        "originalName": "svítek s povidlovou omáčkou",
+        "allergens": [
+          {
+            "code": 1,
+            "name": "Obiloviny obsahující lepek"
+          },
+          {
+            "code": 3,
+            "name": "Vejce"
+          },
+          {
+            "code": 7,
+            "name": "Mléko"
+          }
+        ]
+      },
+      {
+        "slot": null,
+        "kind": "supplement",
+        "name": "nápoje, kompot",
+        "originalName": "nápoje, kompot",
+        "allergens": [
+          {
+            "code": 7,
+            "name": "Mléko"
+          }
+        ]
+      }
+    ]
+  }
+]

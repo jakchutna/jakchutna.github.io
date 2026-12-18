@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jidelnicky>
+  <den datum="18-12-2026">
+    <jidlo nazev="slepičí s bulgurem a tofu" druh="Polévka " alergeny="01 -Obiloviny obsahující lepek,06 -Sójové boby,07 -Mléko,09 -Celer" />
+    <jidlo nazev="masová směs po dalmatinsku, těstoviny   výdej 10.30-12.30 hod." druh="Oběd 1" alergeny="01 -Obiloviny obsahující lepek" />
+    <jidlo nazev="vaří se pouze oběd č.1" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="PRACOVNICE ŠKOLNÍ JÍDELNY VÁM PŘEJÍ KRÁSNÉ VÁNOČNÍ SVÁTKY" druh="Doplněk " alergeny="07 -Mléko" />
+  </den>
+  <den datum="04-01-2027">
+    <jidlo nazev="čočková" druh="Polévka " alergeny="01 -Obiloviny obsahující lepek,07 -Mléko,09 -Celer,12 -Oxid siřičitý a siřičitany" />
+    <jidlo nazev="bramborové knedlíky maštěné uzeným masem a cibulkou, kysané zelí" druh="Oběd 1" alergeny="01 -Obiloviny obsahující lepek,12 -Oxid siřičitý a siřičitany" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="nápoje, jablko" druh="Doplněk " alergeny="07 -Mléko" />
+  </den>
+  <den datum="05-01-2027">
+    <jidlo nazev="bramborová" druh="Polévka " alergeny="01 -Obiloviny obsahující lepek,07 -Mléko,09 -Celer,12 -Oxid siřičitý a siřičitany" />
+    <jidlo nazev="kuskus s kuřecím masem a zeleninou" druh="Oběd 1" alergeny="01 -Obiloviny obsahující lepek,03 -Vejce,12 -Oxid siřičitý a siřičitany" />
+    <jidlo nazev="zapečená pohanka" druh="Oběd 2" alergeny="01 -Obiloviny obsahující lepek,03 -Vejce,12 -Oxid siřičitý a siřičitany" />
+    <jidlo nazev="nápoje, salát" druh="Doplněk " alergeny="07 -Mléko" />
+  </den>
+  <den datum="06-01-2027">
+    <jidlo nazev="hovězí s kapáním" druh="Polévka " alergeny="01 -Obiloviny obsahující lepek,03 -Vejce,07 -Mléko,09 -Celer" />
+    <jidlo nazev="tilápie po americku, brambory" druh="Oběd 1" alergeny="01 -Obiloviny obsahující lepek,04 -Ryby,10 -Hořčice,12 -Oxid siřičitý a siřičitany" />
+    <jidlo nazev="houbový karbanátek, brambory,ratatouille s cizrnou" druh="Oběd 2" alergeny="01 -Obiloviny obsahující lepek,03 -Vejce,07 -Mléko,12 -Oxid siřičitý a siřičitany" />
+    <jidlo nazev="nápoje, ovocná miska" druh="Doplněk " alergeny="07 -Mléko" />
+  </den>
+  <den datum="07-01-2027">
+    <jidlo nazev="s masovou rýží" druh="Polévka " alergeny="01 -Obiloviny obsahující lepek,03 -Vejce,07 -Mléko,09 -Celer,12 -Oxid siřičitý a siřičitany" />
+    <jidlo nazev="celozrnné těstoviny s pečeným květákem a červenou kapii, sypané čedarem" druh="Oběd 1" alergeny="01 -Obiloviny obsahující lepek,07 -Mléko,12 -Oxid siřičitý a siřičitany" />
+    <jidlo nazev="bílá fazole s vepřovým masem a kysaným zelím" druh="Oběd 2" alergeny="01 -Obiloviny obsahující lepek" />
+    <jidlo nazev="nápoje, salát" druh="Doplněk " alergeny="07 -Mléko" />
+  </den>
+  <den datum="08-01-2027">
+    <jidlo nazev="kapustová se sojovými boby" druh="Polévka " alergeny="01 -Obiloviny obsahující lepek,06 -Sójové boby,07 -Mléko,09 -Celer" />
+    <jidlo nazev="holandský řízek, bramborová kaše" druh="Oběd 1" alergeny="01 -Obiloviny obsahující lepek,03 -Vejce,07 -Mléko" />
+    <jidlo nazev="svítek s povidlovou omáčkou" druh="Oběd 2" alergeny="01 -Obiloviny obsahující lepek,03 -Vejce,07 -Mléko" />
+    <jidlo nazev="nápoje, kompot" druh="Doplněk " alergeny="07 -Mléko" />
+  </den>
+  <den datum="11-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="12-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="13-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="14-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="15-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="18-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="19-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="20-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="21-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="22-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="25-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="26-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="27-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+  <den datum="28-01-2027">
+    <jidlo nazev="Polévka" druh="Polévka " alergeny="" />
+    <jidlo nazev="Oběd č. 1" druh="Oběd 1" alergeny="" />
+    <jidlo nazev="Oběd č. 2" druh="Oběd 2" alergeny="" />
+    <jidlo nazev="Doplněk" druh="Doplněk " alergeny="" />
+  </den>
+</jidelnicky>

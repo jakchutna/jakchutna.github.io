@@ -1,0 +1,48 @@
+name: Import jídelníčku
+
+on:
+  schedule:
+    # Mimo celou hodinu, kdy bývá GitHub nejvíc vytížený.
+    - cron: '17 6 * * *'
+      timezone: 'Europe/Prague'
+    - cron: '43 14 * * *'
+      timezone: 'Europe/Prague'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: import-menu
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      # Do fáze 3 (Supabase) se stav mezi běhy přenáší v mezipaměti.
+      - uses: actions/cache/restore@v6
+        with:
+          path: data/menu.json
+          key: menu-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: menu-state-
+      - name: Stáhnout a zpracovat jídelníček
+        run: python -m importer --state data/menu.json --raw data/raw
+      - uses: actions/cache/save@v6
+        if: always() && hashFiles('data/menu.json') != ''
+        with:
+          path: data/menu.json
+          key: menu-state-${{ github.run_id }}-${{ github.run_attempt }}
+      # Strava.cz minulé dny nevrací, proto zálohujeme i původní XML.
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: jidelnicek-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/
+          if-no-files-found: warn
+          retention-days: 90

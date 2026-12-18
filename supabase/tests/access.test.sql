@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(41);
+select plan(46);
 
 -- Příprava: dva uživatelé, správce, dnešní a budoucí jídlo
 insert into auth.users (id, email, raw_user_meta_data) values
@@ -28,9 +28,9 @@ end $$;
 grant execute on function pg_temp.login(text) to anon, authenticated;
 
 select is((select count(*)::int from pg_tables where schemaname = 'public' and not rowsecurity), 0, 'RLS je zapnuté všude');
-select is((select username from public.profiles where id::text like '%a'), 'Řízek_fan', 'přezdívka z registrace');
-select is((select username from public.profiles where id::text like '%b'), null, 'obsazená přezdívka (i s háčky) registraci neshodí');
-select is((select username from public.profiles where id::text like '%c'), null, 'vyhrazená přezdívka se nepřidělí');
+select is((select username from public.profiles where id = '00000000-0000-0000-0000-00000000000a'), 'Řízek_fan', 'přezdívka z registrace');
+select is((select username from public.profiles where id = '00000000-0000-0000-0000-00000000000b'), null, 'obsazená přezdívka (i s háčky) registraci neshodí');
+select is((select username from public.profiles where id = '00000000-0000-0000-0000-00000000000c'), null, 'vyhrazená přezdívka se nepřidělí');
 
 -- Nepřihlášený
 select pg_temp.login('');
@@ -45,23 +45,24 @@ select throws_ok('select * from public.reports', '42501', null, 'anon nevidí na
 select throws_ok($$select public.apply_import(1, '[]', '[]', '{}')$$, '42501', null, 'anon nespustí import');
 select is(public.username_available('řÍZEK_fan'), false, 'obsazenost nezávisí na velikosti písmen');
 select is(public.username_available('novy_uzivatel'), true, 'volná přezdívka');
+select throws_ok('select public.delete_my_account()', '42501', null, 'anon nemaže účty');
 
 -- Uživatel B bez přezdívky
 select pg_temp.login('b');
 select throws_ok($$insert into public.reviews (meal_id, stars) values ('10000000-0000-0000-0000-000000000001', 5)$$, '42501', null, 'bez přezdívky nelze hodnotit');
-select lives_ok($$update public.profiles set username = 'bramborak' where id::text like '%b'$$, 'první volba přezdívky');
-select lives_ok($$update public.profiles set username = 'bramboracek' where id::text like '%b'$$, 'změna přezdívky');
-select throws_ok($$update public.profiles set username = 'bramboraky' where id::text like '%b'$$, 'P0001', 'username_too_soon', 'další změna až za den');
+select lives_ok($$update public.profiles set username = 'bramborak' where id = '00000000-0000-0000-0000-00000000000b'$$, 'první volba přezdívky');
+select lives_ok($$update public.profiles set username = 'bramboracek' where id = '00000000-0000-0000-0000-00000000000b'$$, 'změna přezdívky');
+select throws_ok($$update public.profiles set username = 'bramboraky' where id = '00000000-0000-0000-0000-00000000000b'$$, 'P0001', 'username_too_soon', 'další změna až za den');
 select throws_ok($$update public.profiles set username_changed_at = null$$, '42501', null, 'limit nejde obejít');
 select throws_ok($$insert into public.user_roles values ('00000000-0000-0000-0000-00000000000b', 'admin')$$, '42501', null, 'nikdo se nepovýší na správce');
 select throws_ok($$select public.apply_import(1, '[]', '[]', '{}')$$, '42501', null, 'uživatel nespustí import');
 
 -- Uživatel A
 select pg_temp.login('a');
-update public.profiles set username = 'ukradeno' where id::text like '%b';
-select is((select username from public.profiles where id::text like '%b'), 'bramboracek', 'cizí přezdívku nelze změnit');
-select throws_ok($$update public.profiles set username = 'x y' where id::text like '%a'$$, '23514', null, 'neplatná přezdívka');
-select throws_ok($$update public.profiles set username = 'BRAMBORACEK' where id::text like '%a'$$, '23505', null, 'obsazená přezdívka');
+update public.profiles set username = 'ukradeno' where id = '00000000-0000-0000-0000-00000000000b';
+select is((select username from public.profiles where id = '00000000-0000-0000-0000-00000000000b'), 'bramboracek', 'cizí přezdívku nelze změnit');
+select throws_ok($$update public.profiles set username = 'x y' where id = '00000000-0000-0000-0000-00000000000a'$$, '23514', null, 'neplatná přezdívka');
+select throws_ok($$update public.profiles set username = 'BRAMBORACEK' where id = '00000000-0000-0000-0000-00000000000a'$$, '23505', null, 'obsazená přezdívka');
 select lives_ok($$insert into public.reviews (meal_id, stars, body) values ('10000000-0000-0000-0000-000000000001', 4, 'Dobré.')$$, 'hodnocení dnešního jídla');
 select throws_ok($$insert into public.reviews (meal_id, stars) values ('10000000-0000-0000-0000-000000000001', 1)$$, '23505', null, 'jedna recenze na jídlo');
 select throws_ok($$insert into public.reviews (meal_id, stars) values ('10000000-0000-0000-0000-000000000002', 5)$$, '42501', null, 'budoucí jídlo nelze hodnotit');
@@ -69,13 +70,13 @@ select throws_ok($$insert into public.reviews (meal_id, stars) values ('10000000
 select throws_ok($$insert into public.reviews (meal_id, stars, user_id) values ('10000000-0000-0000-0000-000000000001', 5, '00000000-0000-0000-0000-00000000000b')$$, '42501', null, 'nelze psát za jiného');
 select throws_ok($$update public.reviews set stars = 6$$, '23514', null, 'nejvýš 5 hvězd');
 select throws_ok($$update public.reviews set hidden_at = now()$$, '42501', null, 'uživatel neskrývá recenze');
-select throws_ok($$insert into public.reports (review_id, reason) select id, 'spam' from public.reviews$$, '42501', null, 'vlastní recenzi nelze nahlásit');
+select throws_ok($$insert into public.reports (review_id, reason) select id, 'spam' from public.reviews where meal_id = '10000000-0000-0000-0000-000000000001'$$, '42501', null, 'vlastní recenzi nelze nahlásit');
 
 -- B nesmí měnit ani mazat cizí, smí nahlásit
 select pg_temp.login('b');
-update public.reviews set stars = 1; delete from public.reviews;
-select is((select stars::int from public.reviews), 4, 'cizí recenze zůstala beze změny');
-select lives_ok($$insert into public.reports (review_id, reason) select id, 'spam' from public.reviews$$, 'nahlášení cizí recenze');
+update public.reviews set stars = 1 where meal_id = '10000000-0000-0000-0000-000000000001'; delete from public.reviews where meal_id = '10000000-0000-0000-0000-000000000001';
+select is((select stars::int from public.reviews where meal_id = '10000000-0000-0000-0000-000000000001'), 4, 'cizí recenze zůstala beze změny');
+select lives_ok($$insert into public.reports (review_id, reason) select id, 'spam' from public.reviews where meal_id = '10000000-0000-0000-0000-000000000001'$$, 'nahlášení cizí recenze');
 select is_empty('select * from public.import_runs', 'uživatel nevidí importy');
 
 -- Skrytá recenze
@@ -83,13 +84,20 @@ reset role;
 insert into public.import_runs (cafeteria_id, ok) select id, true from public.cafeterias;
 update public.reviews set hidden_at = now() where meal_id = '10000000-0000-0000-0000-000000000001';
 select pg_temp.login('');
-select is_empty('select * from public.reviews', 'skrytá recenze není veřejná');
-select is_empty('select * from public.meal_ratings', 'skrytá recenze se nepočítá');
+select is_empty($$select * from public.reviews where meal_id = '10000000-0000-0000-0000-000000000001'$$, 'skrytá recenze není veřejná');
+select is_empty($$select * from public.meal_ratings where meal_id = '10000000-0000-0000-0000-000000000001'$$, 'skrytá recenze se nepočítá');
 select pg_temp.login('c');
-select isnt_empty('select * from public.reviews', 'správce vidí skrytou recenzi');
+select isnt_empty($$select * from public.reviews where meal_id = '10000000-0000-0000-0000-000000000001'$$, 'správce vidí skrytou recenzi');
 select isnt_empty('select * from public.import_runs', 'správce vidí importy');
 select isnt_empty('select * from public.reports', 'správce vidí nahlášení');
 
+-- Smazání účtu odnese jen vlastní data
+select pg_temp.login('a');
+select lives_ok('select public.delete_my_account()', 'uživatel smaže svůj účet');
 reset role;
+select is_empty($$select * from auth.users where id = '00000000-0000-0000-0000-00000000000a'$$, 'účet je pryč');
+select is_empty($$select * from public.reviews where meal_id = '10000000-0000-0000-0000-000000000001'$$, 'recenze jsou pryč');
+select is((select count(*)::int from public.profiles where id in ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-00000000000c')), 2, 'cizí účty zůstaly');
+
 select * from finish();
 rollback;

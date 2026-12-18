@@ -21,6 +21,19 @@
       <button class="button">Uložit přezdívku</button>
     </form>
     <button class="button button--quiet" type="button" data-logout>Odhlásit se</button>
+    <section class="my-reviews">
+      <h2>Moje hodnocení</h2>
+      <div data-my-reviews><p class="loading">Načítáme…</p></div>
+    </section>
+    <details class="danger">
+      <summary>Smazat účet</summary>
+      <p>Smaže se účet i všechna tvoje hodnocení. Vrátit to nejde.</p>
+      <form data-form="delete-account">
+        <label>Heslo pro potvrzení <input name="password" type="password" autocomplete="current-password" required maxlength="72"></label>
+        <p class="form-status" data-status role="status"></p>
+        <button class="button">Smazat účet</button>
+      </form>
+    </details>
     </div>
   </main>
   <!-- @footer -->

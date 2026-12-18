@@ -3,7 +3,7 @@
 Česká webová aplikace pro hodnocení obědů ve školní jídelně (strava.cz, zařízení 3198).
 Cílová adresa: https://jakchutna.github.io
 
-**Stav:** fáze 3 (databáze a účty). Hotové a vyzkoušené s místní databází, skutečný projekt Supabase zatím není připojený.
+**Stav:** fáze 4 (hodnocení). Hotové a vyzkoušené s místní databází, skutečný projekt Supabase zatím není připojený.
 
 ## Spuštění
 
@@ -59,7 +59,7 @@ Soubor `supabase/config.jsonc` je nastavený pro místní vývoj. Do skutečnéh
 
 - `importer/`: stažení (`fetch.py`), pravidla (`parse.py`), slučování bez duplicit (`merge.py`)
 
-- `index.html`, `archiv/`, `statistiky/`, `prihlaseni/`, `hodnoceni/`, `404.html`: stránky
+- `index.html`, `archiv/`, `statistiky/`, `hodnoceni/`, `jidlo/`, `soukromi/`, stránky účtu a `404.html`
 - `src/partials/`: společná hlavička, patička a metadata, vkládají se při sestavení
 - `src/data/source.ts`: jediné místo, odkud web bere data; je tu i název jídelny
 - `src/lib/`: datumy, jídelníček, hodnocení

@@ -65,6 +65,7 @@ img { display: block; }
   background: var(--tray); border-radius: 34px; box-shadow: inset 0 0 0 3px var(--tray-edge);
 }
 .tray__mains { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 14px; }
+.tray__mains:only-child { grid-column: 1 / -1; }
 .tray__sides { display: flex; flex-direction: column; gap: 14px; }
 .cell { display: flex; flex-direction: column; align-items: flex-start; padding: 1.4rem; background: var(--surface); border-radius: var(--r-cell); }
 .cell--main { min-height: 20rem; }
@@ -101,7 +102,6 @@ img { display: block; }
 .reviews { margin-top: 3rem; }
 .reviews h2 { font-size: 1.6rem; margin-bottom: 1rem; }
 .reviews li { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line); }
-.reviews__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
 .reviews .stars, .reviews .stars svg { width: 90px; height: 18px; }
 
 .notice { max-width: 36rem; padding-block: 2rem; }
@@ -109,6 +109,57 @@ img { display: block; }
 .notice h2 { font-size: 1.6rem; }
 .notice p { margin-block: .75rem 1.5rem; }
 .notice__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Formulář hodnocení */
+.review { max-width: 40rem; padding-block: 1rem; }
+.review h1 { font-size: clamp(2rem, 5vw, 2.8rem); overflow-wrap: anywhere; }
+.review fieldset { margin: 2rem 0 0; padding: 0; border: 0; min-width: 0; }
+.review legend, .review__label { display: block; padding: 0; margin-bottom: .75rem; font: 700 1.35rem/1.2 var(--display); }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; }
+.choice { display: block; padding: 1rem 1.15rem; background: var(--surface); border-radius: 18px; box-shadow: inset 0 0 0 2px var(--line); cursor: pointer; transition: box-shadow .15s, background-color .15s; }
+.choice:hover { box-shadow: inset 0 0 0 2px var(--ink-soft); }
+.choice:has(:checked) { background: var(--mustard-pale); box-shadow: inset 0 0 0 3px var(--ink); }
+.choice:has(:focus-visible) { outline: 3px solid var(--tomato); outline-offset: 3px; }
+.choice input, .star-input input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice b { display: block; font: 650 1.15rem/1.25 var(--display); overflow-wrap: anywhere; }
+.star-input { display: flex; align-items: center; flex-wrap: wrap; }
+.star-input label { padding: .25rem .3rem; border-radius: 10px; cursor: pointer; }
+.star-input svg { display: block; width: 44px; height: 44px; fill: #cfd8c8; stroke: #74877a; stroke-width: .6; transition: fill .1s; }
+.star-input label:has(:checked) svg, .star-input label:has(~ label :checked) svg { fill: var(--mustard); stroke: #a87400; }
+.star-input:hover label svg { fill: var(--mustard); stroke: #a87400; }
+.star-input label:hover ~ label svg { fill: #cfd8c8; stroke: #74877a; }
+.star-input label:has(:focus-visible) { outline: 3px solid var(--tomato); }
+.star-input output { margin-left: .5rem; font-weight: 600; }
+.review textarea { display: block; width: 100%; min-height: 7rem; padding: .8rem .95rem; border: 2px solid #8a9c8d; border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; resize: vertical; }
+.review .review__label { margin-top: 2rem; }
+.review .hint { margin-top: .4rem; }
+.review .form-status { min-height: 1.55em; margin-block: 1rem; font-weight: 600; }
+.link { padding: .25rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.dialog { max-width: min(26rem, calc(100vw - 2rem)); padding: 1.5rem; border: 0; border-radius: 22px; background: var(--surface); color: var(--ink); }
+.dialog::backdrop { background: rgb(23 59 44 / .55); }
+.dialog p { margin-block: .5rem 1.25rem; }
+
+/* Stránka jídla */
+.meal-head { max-width: 46rem; }
+.meal-head h1 { font-size: clamp(2rem, 5vw, 3rem); margin-block: .35rem 1rem; overflow-wrap: anywhere; }
+.reviews__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .5rem 1.5rem; margin-bottom: 1rem; }
+.reviews__bar h2 { margin: 0; }
+.reviews__bar select { margin-left: .4rem; padding: .5rem .7rem; border: 2px solid #8a9c8d; border-radius: 10px; background: var(--surface); color: inherit; font: inherit; }
+.reviews__text { overflow-wrap: anywhere; white-space: pre-line; }
+.reviews__meta p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+.my-reviews { margin-top: 3rem; }
+.my-reviews h2 { margin-bottom: .5rem; }
+.my-reviews li { padding-block: 1rem; border-top: 1px solid var(--line); }
+.account .my-reviews p + p { margin-top: .25rem; }
+.my-reviews__actions { display: flex; align-items: center; gap: 1.25rem; }
+.danger { margin-top: 2.5rem; }
+.danger summary { cursor: pointer; }
+.danger p { margin-top: .75rem; }
+.prose { max-width: 42rem; }
+.prose h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.prose h2 { margin-block: 2rem .5rem; font-size: 1.35rem; }
+.prose p + p { margin-top: .75rem; }
+.site-footer__privacy { margin-left: 1rem; }
 
 /* Účet */
 .account { max-width: 26rem; padding-block: 1.5rem; }

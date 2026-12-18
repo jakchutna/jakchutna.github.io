@@ -26,6 +26,7 @@ export function requestedDate(search: string, today: string): string {
 
 /** Řádek tabulky meals, jak ho vrací API. */
 export interface MealRow {
+  id: string;
   date: string;
   kind: Meal['kind'] | 'dessert' | 'unknown';
   number: number;
@@ -41,6 +42,7 @@ export function groupByDate(rows: MealRow[]): MenuDay[] {
     if (row.kind === 'unknown') continue;
     const day = days.get(row.date) ?? { date: row.date, meals: [] };
     day.meals.push({
+      id: row.id,
       slot: row.kind === 'main' ? row.number : null,
       kind: row.kind === 'dessert' ? 'supplement' : row.kind,
       name: row.name, originalName: row.original_name, allergens: row.allergens,

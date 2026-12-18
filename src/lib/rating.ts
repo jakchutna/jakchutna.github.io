@@ -1,7 +1,7 @@
 import { esc } from './html.ts';
 import type { Rating } from './types.ts';
 
-const STAR = 'M10 1.8 12.5 7 18.2 7.8 14.1 11.8 15.1 17.5 10 14.8 4.9 17.5 5.9 11.8 1.8 7.8 7.5 7Z';
+export const STAR = 'M10 1.8 12.5 7 18.2 7.8 14.1 11.8 15.1 17.5 10 14.8 4.9 17.5 5.9 11.8 1.8 7.8 7.5 7Z';
 const row = (cls: string) =>
   `<svg class="${cls}" viewBox="0 0 100 20" aria-hidden="true">${[0, 20, 40, 60, 80]
     .map((x) => `<path transform="translate(${x})" d="${STAR}"/>`).join('')}</svg>`;
@@ -14,8 +14,9 @@ export function stars(value: number): string {
 }
 
 /** Chybějící hodnocení není nula: ukážeme text místo hvězd. */
-export function ratingLine(rating: Rating | null): string {
+export function ratingLine(rating: Rating | null, href?: string): string {
   if (!rating || rating.count === 0) return '<p class="rating rating--none">Zatím bez hodnocení</p>';
   const average = formatAverage(rating.average);
-  return `<p class="rating">${stars(rating.average)} <strong>${average}</strong><span class="sr">z 5 hvězd,</span> <span class="rating__count">${esc(rating.count)} hodnocení</span></p>`;
+  const count = `${esc(rating.count)} hodnocení`;
+  return `<p class="rating">${stars(rating.average)} <strong>${average}</strong><span class="sr">z 5 hvězd,</span> ${href ? `<a class="rating__count" href="${esc(href)}">${count}</a>` : `<span class="rating__count">${count}</span>`}</p>`;
 }

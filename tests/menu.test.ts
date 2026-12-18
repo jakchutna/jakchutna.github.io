@@ -6,6 +6,7 @@ import { esc } from '../src/lib/html.ts';
 import { czechError } from '../src/lib/errors.ts';
 import { findDay, groupByDate, mains, nextDay, relativeLabel, requestedDate } from '../src/lib/menu.ts';
 import { ratingLine } from '../src/lib/rating.ts';
+import { choiceQuestion, cleanBody, reviewItem, safeReturn } from '../src/lib/reviews.ts';
 import type { MenuDay } from '../src/lib/types.ts';
 
 const days: MenuDay[] = JSON.parse(readFileSync(new URL('../src/data/sample-menu.json', import.meta.url), 'utf8'));
@@ -48,7 +49,7 @@ test('text zvenku se escapuje', () => {
 });
 
 test('řádky z databáze se složí po dnech a neznámé druhy se vynechají', () => {
-  const row = { number: 1, original_name: 'x', allergens: [] };
+  const row = { id: 'a', number: 1, original_name: 'x', allergens: [] };
   const result = groupByDate([
     { ...row, date: '2027-01-05', kind: 'main', number: 2, name: 'rizoto' },
     { ...row, date: '2027-01-05', kind: 'unknown', name: 'chléb' },
@@ -61,4 +62,28 @@ test('chyby jsou česky a neprozrazují původní text', () => {
   assert.equal(czechError({ code: 'invalid_credentials' }), 'E-mail nebo heslo nesedí.');
   assert.equal(czechError({ code: 'P0001', message: 'username_too_soon' }), 'Přezdívku jde změnit jen jednou za den.');
   assert.match(czechError(new TypeError('Failed to fetch')), /Něco se nepovedlo/);
+});
+
+test('otázka na výběr jídla odpovídá skutečné nabídce', () => {
+  assert.equal(choiceQuestion([1, 2]), 'Měl jsi jedničku nebo dvojku?');
+  assert.equal(choiceQuestion([1, 3]), 'Měl jsi jedničku nebo trojku?');
+  assert.equal(choiceQuestion([1, 2, 3]), 'Měl jsi jedničku, dvojku, nebo trojku?');
+});
+
+test('prázdný text recenze se ukládá jako žádný', () => {
+  assert.equal(cleanBody('  \n '), null);
+  assert.equal(cleanBody(' Dobré. '), 'Dobré.');
+});
+
+test('po přihlášení se nejde přesměrovat na cizí web', () => {
+  const origin = 'https://jakchutna.github.io';
+  const back = (path: string) => safeReturn(`?zpet=${encodeURIComponent(path)}`, origin);
+  assert.equal(back('/hodnoceni/?datum=2027-01-05'), '/hodnoceni/?datum=2027-01-05');
+  for (const bad of ['https://example.com/', '//example.com', '/\\\\example.com', 'javascript:alert(1)']) assert.equal(back(bad), null, bad);
+  assert.equal(safeReturn('', origin), null);
+});
+
+test('recenze se vypisuje bezpečně', () => {
+  const html = reviewItem({ mealId: 'a', username: '<b>x', stars: 4, text: '<script>', createdAt: '2026-12-18T12:00:00Z', edited: true });
+  assert.ok(!html.includes('<script>') && !html.includes('<b>x') && html.includes('upraveno'));
 });

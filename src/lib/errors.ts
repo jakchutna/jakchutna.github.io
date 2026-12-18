@@ -10,6 +10,7 @@ const messages: Record<string, string> = {
   signup_disabled: 'Registrace jsou teď vypnuté.',
   otp_expired: 'Odkaz už neplatí. Nech si poslat nový.',
   session_not_found: 'Přihlášení vypršelo. Přihlas se znovu.',
+  review_rate_limit: 'Za poslední hodinu jsi přidal(a) moc hodnocení. Zkus to později.',
   username_too_soon: 'Přezdívku jde změnit jen jednou za den.',
   '23505': 'Tahle přezdívka už je obsazená.',
   '23514': 'Přezdívka má mít 3 až 20 znaků: písmena, číslice nebo podtržítko.',

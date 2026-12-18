@@ -24,3 +24,7 @@ export const weekday = (iso: string) => capitalize(format(iso, { weekday: 'short
 export function capitalize(text: string): string {
   return text.charAt(0).toLocaleUpperCase('cs') + text.slice(1);
 }
+
+export const shortDateTime = (timestamp: string) => new Intl.DateTimeFormat('cs-CZ', {
+  timeZone: 'Europe/Prague', day: 'numeric', month: 'numeric', year: 'numeric',
+}).format(new Date(timestamp));

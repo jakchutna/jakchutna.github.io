@@ -1,8 +1,9 @@
-import { CAFETERIA_NAME, IS_SAMPLE, loadMenu, ratingFor, reviewsFor } from './data/source.ts';
+import { CAFETERIA_NAME, IS_SAMPLE, loadMenu, loadReviews, type DayReviews } from './data/source.ts';
 import { capitalize, longDate, pragueToday, shortDate, weekday } from './lib/dates.ts';
 import { esc } from './lib/html.ts';
 import { findDay, mains, nextDay, ofKind, relativeLabel, requestedDate } from './lib/menu.ts';
-import { ratingLine, stars } from './lib/rating.ts';
+import { ratingLine } from './lib/rating.ts';
+import { reviewItem } from './lib/reviews.ts';
 import type { Meal, MenuDay } from './lib/types.ts';
 
 const target = document.querySelector<HTMLElement>('#menu')!;
@@ -17,7 +18,13 @@ function allergens(meal: Meal): string {
   return `<details class="allergens"><summary>Alergeny ${meal.allergens.map((a) => a.code).join(', ')}</summary><ul>${items}</ul></details>`;
 }
 
-function mainCourse(meal: Meal, date: string, only: boolean): string {
+function rating(meal: Meal, reviews: DayReviews | null): string {
+  if (!reviews) return '<p class="rating rating--none">Hodnocení se nepodařilo načíst</p>';
+  const value = reviews.ratings.get(meal.id) ?? null;
+  return ratingLine(value, value && !IS_SAMPLE ? `/jidlo/?id=${encodeURIComponent(meal.id)}` : undefined);
+}
+
+function mainCourse(meal: Meal, date: string, only: boolean, reviews: DayReviews | null): string {
   const label = only ? 'Hlavní jídlo' : `Oběd ${meal.slot}`;
   const action = date > today
     ? '<p class="cell__later">Hodnotit půjde v den výdeje.</p>'
@@ -25,7 +32,7 @@ function mainCourse(meal: Meal, date: string, only: boolean): string {
   return `<article class="cell cell--main">
     <p class="cell__label">${label}</p>
     <h2 class="cell__name">${esc(capitalize(meal.name))}</h2>
-    ${date > today ? '' : ratingLine(ratingFor(date, meal))}
+    ${date > today ? '' : rating(meal, reviews)}
     ${allergens(meal)}
     ${action}
   </article>`;
@@ -39,17 +46,16 @@ function side(meal: Meal, label: string, cls: string): string {
   </article>`;
 }
 
-function tray(day: MenuDay): string {
+function tray(day: MenuDay, reviews: DayReviews | null): string {
   const courses = mains(day);
   const body = courses.length
-    ? courses.map((m) => mainCourse(m, day.date, courses.length === 1)).join('')
+    ? courses.map((m) => mainCourse(m, day.date, courses.length === 1, reviews)).join('')
     : '<p class="cell cell--main">Hlavní jídlo jídelna zatím nezveřejnila.</p>';
+  const sides = ofKind(day, 'soup').map((m) => side(m, 'Polévka', 'cell--soup'))
+    .concat(ofKind(day, 'supplement').map((m) => side(m, 'K tomu', 'cell--extra'))).join('');
   return `<section class="tray" aria-label="Jídelníček">
     <div class="tray__mains">${body}</div>
-    <div class="tray__sides">
-      ${ofKind(day, 'soup').map((m) => side(m, 'Polévka', 'cell--soup')).join('')}
-      ${ofKind(day, 'supplement').map((m) => side(m, 'K tomu', 'cell--extra')).join('')}
-    </div>
+    ${sides ? `<div class="tray__sides">${sides}</div>` : ''}
   </section>`;
 }
 
@@ -75,21 +81,15 @@ function missing(days: MenuDay[], date: string): string {
   </div>`;
 }
 
-function reviewList(date: string): string {
-  const list = reviewsFor(date);
-  if (!list.length) return '';
+function reviewList(day: MenuDay, reviews: DayReviews): string {
+  if (!reviews.latest.length) return '';
   return `<section class="reviews">
     <h2>Co na to ostatní</h2>
-    <ul>${list.map((r) => `<li>
-      <p class="reviews__meta">${stars(r.stars)}<span class="sr">${r.stars} z 5 hvězd</span> <b>${esc(r.username)}</b></p>
-      <p>${esc(r.text)}</p>
-    </li>`).join('')}</ul>
+    <ul>${reviews.latest.map((r) => reviewItem(r, mains(day))).join('')}</ul>
   </section>`;
 }
 
-function render(days: MenuDay[]): void {
-  const date = requestedDate(location.search, today);
-  const day = findDay(days, date);
+function render(days: MenuDay[], date: string, day: MenuDay | undefined, reviews: DayReviews | null): void {
   const relative = relativeLabel(date, today);
   document.title = `${relative === 'Dnes' ? 'Dnešní oběd' : `Oběd ${shortDate(date)}`} | JakChutná`;
   const upcoming = days.filter((d) => d.date >= today);
@@ -102,12 +102,15 @@ function render(days: MenuDay[]): void {
       </div>
       ${upcoming.length ? dayPicker(upcoming, date) : ''}
     </div>
-    ${day ? tray(day) : missing(days, date)}
-    ${reviewList(date)}`;
+    ${day ? tray(day, reviews) : missing(days, date)}
+    ${day && reviews ? reviewList(day, reviews) : ''}`;
 }
 
 try {
-  render(await loadMenu(today, requestedDate(location.search, today)));
+  const date = requestedDate(location.search, today);
+  const days = await loadMenu(today, date);
+  const day = findDay(days, date);
+  render(days, date, day, day && date <= today ? await loadReviews(day) : { ratings: new Map(), latest: [] });
 } catch (error) {
   console.error(error);
   target.innerHTML = `<div class="notice"><h1>Jídelníček se nepodařilo načíst</h1>

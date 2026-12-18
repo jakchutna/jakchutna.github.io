@@ -21,7 +21,17 @@
 - Importér zapisuje do databáze v jedné transakci. Vyzkoušeno: opakování bez duplicit, výměna jídla a jeho návrat se stejným id, zápis chyby.
 - Úvodní stránka čte jídelníček z databáze. Bez nastavení ukazuje označenou ukázku.
 
+### Fáze 4: hodnocení (18. 12. 2026, zatím jen místně)
+- Formulář s otázkou na výběr jídla (jen když byla aspoň dvě), hvězdičkami a nepovinným textem.
+- Úprava a smazání vlastního hodnocení, přehled „Moje hodnocení“ v účtu.
+- Průměry a počty na úvodní stránce, stránka jídla se čtyřmi druhy řazení.
+- Smazání vlastního účtu po zadání hesla a stránka Soukromí.
+- 46 testů přístupových práv, 13 testů webu, celý postup vyzkoušen v Chromu se dvěma uživateli.
+
 ## Rozhodnutí
+- Z tlačítka u konkrétního jídla je toto jídlo ve výběru předvybrané, ale jde změnit.
+- Když se hodnocení nepodaří načíst, web to řekne. Neukáže „bez hodnocení“.
+- Nahlašování recenzí přijde ve fázi 6 spolu se správou nahlášení.
 - Registrace e-mailem a heslem. Přihlášení přes Google zatím není.
 - Přezdívka: 3 až 20 znaků, česká písmena povolená, změna nejvýš jednou za den, názvy jako „admin“ vyhrazené.
 - Limity v databázi: 20 nových recenzí a 10 nahlášení za hodinu na uživatele. Hodnotit jde jen hlavní jídlo, které se už vydávalo.
@@ -41,8 +51,8 @@
 - „Dnes“ se počítá podle pražského času.
 
 ## Známé problémy
-- Skutečný projekt Supabase není založený, takže registrace ani pošta nejsou vyzkoušené mimo místní prostředí.
-- Uživatel si zatím nemůže sám smazat účet. Vyřešit před spuštěním spolu se stránkou o soukromí.
+- Projekt Supabase je založený, ale schéma v něm ještě není. Registrace, pošta a hodnocení jsou vyzkoušené jen místně.
+- Text stránky Soukromí je návrh. Před spuštěním ho má zkontrolovat provozovatel, doplnit, kdo za web odpovídá, a vyřešit věk uživatelů.
 - GitHub po prvním nahrání sám zapnul Pages ze zdrojových souborů větve main a přes API je odmítl vypnout. Web takto nefunguje, správné nasazení (sestavený `dist/`) patří do fáze 7.
 - Plánované spuštění podle času zatím neproběhlo, ověřeno je jen ruční.
 - Ukázkový režim obsahuje vymyšlená hodnocení a web to uvádí. S připojenou databází se nepoužije.
@@ -53,5 +63,5 @@
 - Zkoušeno jen v Chromu.
 
 ## Zbývá
-- Dokončit fázi 3 se skutečným projektem Supabase, potom fáze 4 hodnocení, 5 archiv a statistiky, 6 administrace, 7 testy a spuštění.
+- Připojit skutečný projekt Supabase a vyzkoušet ho. Potom fáze 5 archiv a statistiky, 6 administrace, 7 testy a spuštění.
 - Vyřešit: e-maily pro registraci, stránka o soukromí, souhlas nezletilých.

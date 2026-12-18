@@ -13,6 +13,7 @@
 - Importér v Pythonu bez závislostí, 18 testů včetně uloženého skutečného XML.
 - Živý import: 20 dní, 6 s hlavním jídlem, 4 s výběrem, 21 záznamů. Opakovaný import nepřidal žádný duplikát.
 - Automatické spouštění dvakrát denně a kontrola testů při každém nahrání.
+- Ověřeno na GitHubu: strava.cz ze serverů GitHubu odpovídá; druhý ruční běh načetl stav z prvního a všech 21 záznamů nechal beze změny.
 
 ## Rozhodnutí
 - Neznámý druh jídla se uloží jako „unknown“ a zapíše mezi problémy; nikdy se nehádá.
@@ -28,6 +29,8 @@
 - „Dnes“ se počítá podle pražského času.
 
 ## Známé problémy
+- GitHub po prvním nahrání sám zapnul Pages ze zdrojových souborů větve main. Web takto nefunguje, správné nasazení (sestavený `dist/`) patří do fáze 7.
+- Plánované spuštění podle času zatím neproběhlo, ověřeno je jen ruční.
 - Hodnocení a recenze jsou vymyšlené a web to uvádí. Před spuštěním se musí odstranit.
 - Mezipaměť GitHubu i artefakty jsou dočasné (artefakty 90 dní). Trvalá historie začne až s databází ve fázi 3.
 - GitHub vypne plánované běhy po 60 dnech bez aktivity v repozitáři.
@@ -37,4 +40,4 @@
 
 ## Zbývá
 - Fáze 3 databáze a účty, 4 hodnocení, 5 archiv a statistiky, 6 administrace, 7 testy a spuštění.
-- Vyřešit: e-maily pro registraci, stránka o soukromí, souhlas nezletilých, přístup na strava.cz ze serverů GitHubu.
+- Vyřešit: e-maily pro registraci, stránka o soukromí, souhlas nezletilých.

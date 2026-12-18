@@ -48,8 +48,8 @@ Zkopíruj `.env.example` do `.env.local` a doplň `API_URL` a `PUBLISHABLE_KEY`,
 2. Nahraj schéma (`npx supabase@3.7.0 login`, pak `link` a `db push --remote`).
 3. V nastavení přihlašování zapni potvrzování e-mailu, nastav nejméně 8 znaků hesla, Site URL `https://jakchutna.github.io` a povolenou adresu `https://jakchutna.github.io/**`.
 4. Vlož české texty e-mailů ze `supabase/templates/` a nastav vlastní SMTP. Vestavěná pošta posílá jen členům projektu, dva e-maily za hodinu.
-5. Na GitHubu v Settings > Secrets and variables > Actions přidej proměnnou `SUPABASE_URL` a tajný údaj `SUPABASE_SECRET_KEY`. Importér pak začne zapisovat do databáze.
-6. Dřívější jídla doplníš jednou příkazem `python3 -m importer --backfill data/menu.json` se stejnými dvěma hodnotami v prostředí.
+5. Na GitHubu v Settings > Secrets and variables > Actions přidej proměnnou `SUPABASE_URL` a tajný údaj `SUPABASE_SECRET` (klíč `sb_secret_…`). Importér pak začne zapisovat do databáze.
+6. Dřívější jídla doplníš jednou příkazem `python3 -m importer --backfill data/menu.json` s proměnnými `SUPABASE_URL` a `SUPABASE_SECRET_KEY` v prostředí.
 
 Soubor `supabase/config.jsonc` je nastavený pro místní vývoj. Do skutečného projektu ho nenahrávej.
 

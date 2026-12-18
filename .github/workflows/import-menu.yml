@@ -35,7 +35,7 @@ jobs:
         # Bez těchto hodnot importér ukládá jen do souboru.
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET }}
         run: python -m importer --state data/menu.json --raw data/raw
       - uses: actions/cache/save@v6
         if: always() && hashFiles('data/menu.json') != ''

@@ -51,7 +51,7 @@
 - „Dnes“ se počítá podle pražského času.
 
 ## Známé problémy
-- Projekt Supabase je založený, ale schéma v něm ještě není. Registrace, pošta a hodnocení jsou vyzkoušené jen místně.
+- Schéma je od 18. 12. 2026 nahrané ve skutečném projektu Supabase (region eu-west-1) a přístup bez přihlášení je ověřený. Import do něj, registrace, pošta a hodnocení jsou zatím vyzkoušené jen místně.
 - Text stránky Soukromí je návrh. Před spuštěním ho má zkontrolovat provozovatel, doplnit, kdo za web odpovídá, a vyřešit věk uživatelů.
 - GitHub po prvním nahrání sám zapnul Pages ze zdrojových souborů větve main a přes API je odmítl vypnout. Web takto nefunguje, správné nasazení (sestavený `dist/`) patří do fáze 7.
 - Plánované spuštění podle času zatím neproběhlo, ověřeno je jen ruční.

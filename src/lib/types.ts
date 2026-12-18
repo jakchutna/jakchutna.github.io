@@ -26,3 +26,16 @@ export interface Review {
   createdAt: string;
   edited: boolean;
 }
+
+export interface DishStat { id: string; name: string; average: number; count: number; meal_id: string }
+
+export interface Stats {
+  average: number | null;
+  count: number;
+  /** Počty hodnocení s 1 až 5 hvězdami. */
+  distribution: number[];
+  best: DishStat[];
+  worst: DishStat[];
+  most: DishStat[];
+  months: { month: string; average: number; count: number }[];
+}

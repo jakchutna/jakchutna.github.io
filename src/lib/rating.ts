@@ -20,3 +20,9 @@ export function ratingLine(rating: Rating | null, href?: string): string {
   const count = `${esc(rating.count)} hodnocení`;
   return `<p class="rating">${stars(rating.average)} <strong>${average}</strong><span class="sr">z 5 hvězd,</span> ${href ? `<a class="rating__count" href="${esc(href)}">${count}</a>` : `<span class="rating__count">${count}</span>`}</p>`;
 }
+
+/** Společný průměr za více dnů, vážený počtem hodnocení. */
+export function totalRating(ratings: Rating[]): Rating | null {
+  const count = ratings.reduce((sum, r) => sum + r.count, 0);
+  return count ? { count, average: ratings.reduce((sum, r) => sum + r.average * r.count, 0) / count } : null;
+}

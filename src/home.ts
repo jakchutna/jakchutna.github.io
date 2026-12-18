@@ -1,4 +1,5 @@
-import { CAFETERIA_NAME, IS_SAMPLE, loadMenu, loadReviews, type DayReviews } from './data/source.ts';
+import { CAFETERIA_NAME } from './data/cafeteria.ts';
+import { IS_SAMPLE, loadMenu, loadReviews, type DayReviews } from './data/source.ts';
 import { capitalize, longDate, pragueToday, shortDate, weekday } from './lib/dates.ts';
 import { esc } from './lib/html.ts';
 import { findDay, mains, nextDay, ofKind, relativeLabel, requestedDate } from './lib/menu.ts';

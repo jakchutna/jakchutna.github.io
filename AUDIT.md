@@ -28,7 +28,20 @@
 - Smazání vlastního účtu po zadání hesla a stránka Soukromí.
 - 46 testů přístupových práv, 13 testů webu, celý postup vyzkoušen v Chromu se dvěma uživateli.
 
+### Připojení skutečné databáze (18. 12. 2026)
+- Schéma fází 3 a 4 je nahrané, import z GitHubu zapsal 21 jídel včetně dnešního a druhý běh nic nezdvojil.
+- Provozovatel nastavil vlastní SMTP, adresy webu a české texty e-mailů. Doručení e-mailu zatím není vyzkoušené.
+
+### Fáze 5: archiv, statistiky a opakovaná jídla (18. 12. 2026, zatím jen místně)
+- Archiv s hledáním bez ohledu na diakritiku a procházením podle dne.
+- Statistiky: celkový průměr, rozložení hvězdiček, tři žebříčky, vývoj po měsících s tabulkou.
+- Stránka jídla ukazuje všechny dny, kdy se vařilo, a společný průměr. Hodnocení jednotlivých dnů zůstávají oddělená.
+- Opravy párování (spojit, oddělit, navrhnout podobná) jsou v databázi a smí je jen správce. Rozhraní přijde ve fázi 6.
+
 ## Rozhodnutí
+- Jídla se sama spojí jen při shodném názvu bez ohledu na velikost písmen, diakritiku a interpunkci. Podobné názvy se jen navrhnou.
+- Do žebříčku nejlepších a nejhorších patří jídlo aspoň se 3 hodnoceními; stejné jídlo není v obou.
+- Měsíc bez hodnocení graf přeruší, nekreslí se jako nula.
 - Z tlačítka u konkrétního jídla je toto jídlo ve výběru předvybrané, ale jde změnit.
 - Když se hodnocení nepodaří načíst, web to řekne. Neukáže „bez hodnocení“.
 - Nahlašování recenzí přijde ve fázi 6 spolu se správou nahlášení.
@@ -36,7 +49,6 @@
 - Přezdívka: 3 až 20 znaků, česká písmena povolená, změna nejvýš jednou za den, názvy jako „admin“ vyhrazené.
 - Limity v databázi: 20 nových recenzí a 10 nahlášení za hodinu na uživatele. Hodnotit jde jen hlavní jídlo, které se už vydávalo.
 - Chyby importu jsou ve sloupci `import_runs.issues`, samostatná tabulka nebyla potřeba.
-- Tabulka opakovaných jídel (`dishes`) přijde až s párováním ve fázi 5; jde doplnit zpětně.
 - Nikdo zatím není správce. Prvního přidá provozovatel ručně v SQL.
 - Neznámý druh jídla se uloží jako „unknown“ a zapíše mezi problémy; nikdy se nehádá.
 - Šablony a oznámení se poznají podle celého názvu, ne podle části textu.
@@ -51,17 +63,17 @@
 - „Dnes“ se počítá podle pražského času.
 
 ## Známé problémy
-- Schéma je od 18. 12. 2026 nahrané ve skutečném projektu Supabase (region eu-west-1) a přístup bez přihlášení je ověřený. Import do něj, registrace, pošta a hodnocení jsou zatím vyzkoušené jen místně.
+- Schéma je od 18. 12. 2026 nahrané ve skutečném projektu Supabase (region eu-west-1) a přístup bez přihlášení je ověřený. Registrace, pošta a hodnocení jsou zatím vyzkoušené jen místně.
 - Text stránky Soukromí je návrh. Před spuštěním ho má zkontrolovat provozovatel, doplnit, kdo za web odpovídá, a vyřešit věk uživatelů.
 - GitHub po prvním nahrání sám zapnul Pages ze zdrojových souborů větve main a přes API je odmítl vypnout. Web takto nefunguje, správné nasazení (sestavený `dist/`) patří do fáze 7.
 - Plánované spuštění podle času zatím neproběhlo, ověřeno je jen ruční.
 - Ukázkový režim obsahuje vymyšlená hodnocení a web to uvádí. S připojenou databází se nepoužije.
-- Mezipaměť GitHubu i artefakty jsou dočasné (artefakty 90 dní). Trvalá historie začne až s databází ve fázi 3.
+- Artefakty importu na GitHubu vydrží 90 dní; trvalá historie je v databázi. Databáze na bezplatném tarifu zatím nemá vlastní zálohu.
 - GitHub vypne plánované běhy po 60 dnech bez aktivity v repozitáři.
 - `sample-menu.json` vznikl jednorázovým skriptem. Slouží jen ukázce.
 - `apple-touch-icon.png` a `og.png` jsou vykreslené z SVG jednorázově; po změně loga je nutné je obnovit.
 - Zkoušeno jen v Chromu.
 
 ## Zbývá
-- Připojit skutečný projekt Supabase a vyzkoušet ho. Potom fáze 5 archiv a statistiky, 6 administrace, 7 testy a spuštění.
+- Vyzkoušet registraci a e-maily se skutečnou databází. Potom fáze 6 administrace, 7 testy a spuštění.
 - Vyřešit: e-maily pro registraci, stránka o soukromí, souhlas nezletilých.

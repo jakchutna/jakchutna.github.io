@@ -10,8 +10,6 @@ import type { Meal, MenuDay, Rating, Review } from '../lib/types.ts';
 import sampleMenu from './sample-menu.json';
 
 export const IS_SAMPLE = !supabaseConfig;
-/** Strava.cz název jídelny neposílá, proto je zadaný ručně. */
-export const CAFETERIA_NAME = 'Gymnázium Turnov';
 
 const sampleId = '2026-12-18/main/1';
 const sampleReviews: Review[] = ([

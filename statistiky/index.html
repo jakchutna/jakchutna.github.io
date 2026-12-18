@@ -3,18 +3,15 @@
 <head>
   <!-- @head -->
   <title>Statistiky | JakChutná</title>
-  <meta name="description" content="Nejlépe a nejhůře hodnocená jídla.">
+  <meta name="description" content="Nejlépe a nejhůře hodnocená jídla a vývoj po měsících.">
   <meta property="og:title" content="Statistiky | JakChutná">
-  <meta name="robots" content="noindex">
+  <script type="module" src="/src/stats.ts"></script>
 </head>
 <body>
   <!-- @header -->
   <main id="obsah" class="wrap">
-    <div class="notice">
-      <h1>Statistiky</h1>
-      <p>Tady najdeš nejlépe hodnocená jídla a vývoj po měsících. Statistiky zatím připravujeme.</p>
-      <a class="button" href="/">Zpět na dnešní oběd</a>
-    </div>
+    <h1 class="page-title">Statistiky</h1>
+    <div data-root aria-busy="true"><p class="loading">Načítáme…</p></div>
   </main>
   <!-- @footer -->
 </body>

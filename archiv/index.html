@@ -5,16 +5,19 @@
   <title>Archiv jídel | JakChutná</title>
   <meta name="description" content="Starší jídelníčky a jejich hodnocení.">
   <meta property="og:title" content="Archiv jídel | JakChutná">
-  <meta name="robots" content="noindex">
+  <script type="module" src="/src/archive.ts"></script>
 </head>
 <body>
   <!-- @header -->
   <main id="obsah" class="wrap">
-    <div class="notice">
-      <h1>Archiv jídel</h1>
-      <p>Tady půjde hledat v dřívějších jídlech podle názvu i data. Archiv zatím připravujeme.</p>
-      <a class="button" href="/">Zpět na dnešní oběd</a>
-    </div>
+    <h1 class="page-title">Archiv jídel</h1>
+    <form class="filters" role="search">
+      <label>Název jídla <input name="q" type="search" maxlength="60" autocomplete="off"></label>
+      <label>Den <input name="datum" type="date"></label>
+    </form>
+    <p class="hint" data-status role="status">Načítáme…</p>
+    <div data-results></div>
+    <button class="button button--quiet" type="button" data-more hidden>Starší jídla</button>
   </main>
   <!-- @footer -->
 </body>

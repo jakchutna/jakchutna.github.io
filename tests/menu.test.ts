@@ -5,8 +5,10 @@ import { addDays, longDate, pragueToday } from '../src/lib/dates.ts';
 import { esc } from '../src/lib/html.ts';
 import { czechError } from '../src/lib/errors.ts';
 import { findDay, groupByDate, mains, nextDay, relativeLabel, requestedDate } from '../src/lib/menu.ts';
-import { ratingLine } from '../src/lib/rating.ts';
+import { monthlyChart, monthRange } from '../src/lib/chart.ts';
+import { ratingLine, totalRating } from '../src/lib/rating.ts';
 import { choiceQuestion, cleanBody, reviewItem, safeReturn } from '../src/lib/reviews.ts';
+import { fold, searchWords } from '../src/lib/search.ts';
 import type { MenuDay } from '../src/lib/types.ts';
 
 const days: MenuDay[] = JSON.parse(readFileSync(new URL('../src/data/sample-menu.json', import.meta.url), 'utf8'));
@@ -86,4 +88,22 @@ test('po přihlášení se nejde přesměrovat na cizí web', () => {
 test('recenze se vypisuje bezpečně', () => {
   const html = reviewItem({ mealId: 'a', username: '<b>x', stars: 4, text: '<script>', createdAt: '2026-12-18T12:00:00Z', edited: true });
   assert.ok(!html.includes('<script>') && !html.includes('<b>x') && html.includes('upraveno'));
+});
+
+test('hledání nezávisí na diakritice a nepustí zástupné znaky', () => {
+  assert.equal(fold('Kuřecí ŘÍZEK,  brambory'), 'kureci rizek brambory');
+  assert.deepEqual(searchWords(' řízek*,%(x) '), ['rizek', 'x']);
+  assert.deepEqual(searchWords('***'), []);
+});
+
+test('společný průměr je vážený a bez hodnocení neexistuje', () => {
+  assert.deepEqual(totalRating([{ average: 5, count: 1 }, { average: 2, count: 3 }]), { count: 4, average: 2.75 });
+  assert.equal(totalRating([]), null);
+});
+
+test('měsíc bez hodnocení graf přeruší', () => {
+  assert.deepEqual(monthRange('2026-11', '2027-02'), ['2026-11', '2026-12', '2027-01', '2027-02']);
+  const svg = monthlyChart([{ month: '2026-05', average: 4, count: 2 }, { month: '2026-06', average: 3, count: 1 }, { month: '2026-09', average: 5, count: 1 }]);
+  assert.equal(svg.match(/class="chart__line" d="([^"]+)"/)![1]!.match(/M/g)!.length, 2);
+  assert.ok(!svg.includes('NaN'));
 });

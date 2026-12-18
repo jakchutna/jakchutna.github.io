@@ -82,7 +82,7 @@
 - Urážlivou přezdívku správce zatím nezmění přes web, jen v databázi.
 - Web zobrazuje jen jednu jídelnu; další jdou přidat a stahovat, ale ne prohlížet.
 - Schéma je od 18. 12. 2026 ve skutečném projektu Supabase (region eu-west-1) a přístup bez přihlášení je ověřený. Přihlášené části jsou zatím vyzkoušené jen místně.
-- Registrace na skutečném webu zatím nefunguje: poštovní server odmítá odesílatele (550 5.1.1). Je potřeba opravit přihlášení k SMTP a adresu webu v nastavení Supabase.
+- Pošta se odesílá přes iCloud z aliasu jakchutna@icloud.com. Registraci, potvrzovací e-mail a hodnocení vyzkoušel provozovatel na skutečném webu. Obnovu hesla a správu zatím nepotvrdil.
 - Stránka Soukromí uvádí jako provozovatele Dominika (bez příjmení). Potvrzení věku podle rozhodnutí provozovatele není; pravidla pro nezletilé nejsou probraná se školou.
 - Plánované spuštění podle času zatím neproběhlo, ověřeno je jen ruční.
 - Ukázkový režim obsahuje vymyšlená hodnocení a web to uvádí. S připojenou databází se nepoužije.
@@ -93,4 +93,4 @@
 - Přihlášené části (účet, hodnocení, správa) jsou vyzkoušené jen v Chromu a s místní databází. Skutečný telefon zatím nikdo nezkusil.
 
 ## Zbývá
-- Opravit odesílání e-mailů, pak vyzkoušet registraci, obnovu hesla, hodnocení a správu na skutečném webu.
+- Vyzkoušet obnovu hesla a správu na skutečném webu.

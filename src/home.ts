@@ -107,7 +107,7 @@ function render(days: MenuDay[]): void {
 }
 
 try {
-  render(await loadMenu());
+  render(await loadMenu(today, requestedDate(location.search, today)));
 } catch (error) {
   console.error(error);
   target.innerHTML = `<div class="notice"><h1>Jídelníček se nepodařilo načíst</h1>

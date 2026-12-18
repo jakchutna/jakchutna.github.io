@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { addDays, longDate, pragueToday } from '../src/lib/dates.ts';
 import { esc } from '../src/lib/html.ts';
-import { findDay, mains, nextDay, relativeLabel, requestedDate } from '../src/lib/menu.ts';
+import { czechError } from '../src/lib/errors.ts';
+import { findDay, groupByDate, mains, nextDay, relativeLabel, requestedDate } from '../src/lib/menu.ts';
 import { ratingLine } from '../src/lib/rating.ts';
 import type { MenuDay } from '../src/lib/types.ts';
 
@@ -44,4 +45,20 @@ test('chybějící hodnocení se neukazuje jako nula', () => {
 
 test('text zvenku se escapuje', () => {
   assert.equal(esc('<img onerror="x">'), '&lt;img onerror=&quot;x&quot;&gt;');
+});
+
+test('řádky z databáze se složí po dnech a neznámé druhy se vynechají', () => {
+  const row = { number: 1, original_name: 'x', allergens: [] };
+  const result = groupByDate([
+    { ...row, date: '2027-01-05', kind: 'main', number: 2, name: 'rizoto' },
+    { ...row, date: '2027-01-05', kind: 'unknown', name: 'chléb' },
+    { ...row, date: '2027-01-06', kind: 'soup', name: 'čočková' },
+  ]);
+  assert.deepEqual(result.map((d) => [d.date, d.meals.length, d.meals[0]!.slot]), [['2027-01-05', 1, 2], ['2027-01-06', 1, null]]);
+});
+
+test('chyby jsou česky a neprozrazují původní text', () => {
+  assert.equal(czechError({ code: 'invalid_credentials' }), 'E-mail nebo heslo nesedí.');
+  assert.equal(czechError({ code: 'P0001', message: 'username_too_soon' }), 'Přezdívku jde změnit jen jednou za den.');
+  assert.match(czechError(new TypeError('Failed to fetch')), /Něco se nepovedlo/);
 });

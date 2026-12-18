@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <!-- @head -->
+  <title>Můj účet | JakChutná</title>
+  <meta name="description" content="Nastavení účtu.">
+  <meta property="og:title" content="Můj účet | JakChutná">
+  <meta name="robots" content="noindex">
+  <script type="module" src="/src/account.ts"></script>
+</head>
+<body>
+  <!-- @header -->
+  <main id="obsah" class="wrap">
+    <div class="account" data-account hidden>
+    <h1>Můj účet</h1>
+    <p>Přihlášený e-mail: <span data-email></span><br><span class="hint">E-mail nikomu neukazujeme.</span></p>
+    <form data-form="username">
+      <label>Přezdívka <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="20" aria-describedby="prezdivka-info"></label>
+      <p class="hint" id="prezdivka-info">3 až 20 písmen, číslic nebo podtržítek. Uvidí ji všichni, takže nepoužívej své jméno.</p>
+      <p class="form-status" data-status role="status"></p>
+      <button class="button">Uložit přezdívku</button>
+    </form>
+    <button class="button button--quiet" type="button" data-logout>Odhlásit se</button>
+    </div>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

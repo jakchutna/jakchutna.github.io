@@ -3,7 +3,7 @@
 Česká webová aplikace pro hodnocení obědů ve školní jídelně (strava.cz, zařízení 3198).
 Cílová adresa: https://jakchutna.github.io
 
-**Stav:** fáze 2 (import jídelníčku). Web zatím běží na ukázkových datech a není nasazený.
+**Stav:** fáze 3 (databáze a účty). Hotové a vyzkoušené s místní databází, skutečný projekt Supabase zatím není připojený.
 
 ## Spuštění
 
@@ -30,7 +30,32 @@ python3 -m importer --raw data/raw                    # skutečný import do dat
 Na GitHubu běží denně v 6:17 a 14:43 pražského času (`.github/workflows/import-menu.yml`); ručně ho spustíš v záložce Actions.
 Každý běh uloží výsledek i původní XML jako artefakt na 90 dní. Další jídelnu přidáš do `importer/cafeterias.json`.
 
+## Místní databáze
+
+Potřebuješ spuštěný Docker.
+
+```sh
+npm run db:start   # databáze, přihlašování a testovací pošta (http://127.0.0.1:54324)
+npm run db:test    # testy přístupových práv
+npm run db:stop
+```
+
+Zkopíruj `.env.example` do `.env.local` a doplň `API_URL` a `PUBLISHABLE_KEY`, které vypíše `db:start`. Bez nich web ukazuje ukázková data.
+
+## Připojení skutečné Supabase
+
+1. Založ projekt zdarma v regionu Central EU (Frankfurt).
+2. Nahraj schéma (`npx supabase@3.7.0 login`, pak `link` a `db push --remote`).
+3. V nastavení přihlašování zapni potvrzování e-mailu, nastav nejméně 8 znaků hesla, Site URL `https://jakchutna.github.io` a povolenou adresu `https://jakchutna.github.io/**`.
+4. Vlož české texty e-mailů ze `supabase/templates/` a nastav vlastní SMTP. Vestavěná pošta posílá jen členům projektu, dva e-maily za hodinu.
+5. Na GitHubu v Settings > Secrets and variables > Actions přidej proměnnou `SUPABASE_URL` a tajný údaj `SUPABASE_SECRET_KEY`. Importér pak začne zapisovat do databáze.
+6. Dřívější jídla doplníš jednou příkazem `python3 -m importer --backfill data/menu.json` se stejnými dvěma hodnotami v prostředí.
+
+Soubor `supabase/config.jsonc` je nastavený pro místní vývoj. Do skutečného projektu ho nenahrávej.
+
 ## Struktura
+
+- `supabase/`: schéma databáze, testy práv a české e-maily
 
 - `importer/`: stažení (`fetch.py`), pravidla (`parse.py`), slučování bez duplicit (`merge.py`)
 

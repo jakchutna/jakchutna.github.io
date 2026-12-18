@@ -38,6 +38,7 @@ img { display: block; }
 
 /* Hlavička */
 .site-header__row { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; padding-block: 1rem; }
+.site-login { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-logo img { height: 36px; width: auto; }
 .site-nav { display: flex; gap: .25rem; margin-left: auto; }
 .site-nav a, .site-login { padding: .6rem .8rem; border-radius: 10px; font-weight: 550; text-decoration: none; transition: background-color .15s; }
@@ -109,10 +110,27 @@ img { display: block; }
 .notice p { margin-block: .75rem 1.5rem; }
 .notice__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
+/* Účet */
+.account { max-width: 26rem; padding-block: 1.5rem; }
+.account h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 1.25rem; overflow-wrap: anywhere; }
+.account p + p { margin-top: .5rem; }
+.account form { margin-block: 1.25rem 1.5rem; }
+.account label { display: block; margin-top: 1rem; font-weight: 600; }
+.account input { display: block; width: 100%; margin-top: .35rem; padding: .7rem .85rem; border: 2px solid #8a9c8d; border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 400; }
+.account input:focus-visible { border-radius: 12px; }
+.account .hint { margin-top: .4rem; }
+.hint { color: var(--ink-soft); font-size: .9rem; }
+.account .form-status { min-height: 1.55em; margin-block: 1rem; font-weight: 600; }
+[data-status="error"] { color: var(--tomato-dark); }
+button.button { border: 0; font-family: inherit; font-size: 1rem; line-height: inherit; cursor: pointer; }
+button.button:disabled { opacity: .6; cursor: progress; }
+[hidden] { display: none !important; }
+
 .site-footer { padding-block: 1.25rem; font-size: .85rem; color: var(--ink-soft); }
 
 @media (max-width: 760px) {
-  .site-header__row { justify-content: space-between; }
+  .site-header__row { justify-content: space-between; column-gap: .75rem; }
+  .site-login { max-width: calc(100% - 167px - .75rem); }
   .site-nav { order: 3; width: 100%; margin-inline: -.8rem; }
   .tray { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px; border-radius: 30px; }
   .tray__mains, .tray__sides { gap: 10px; }

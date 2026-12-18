@@ -12,6 +12,7 @@ from importer import __main__ as cli
 from importer.fetch import FetchError, fetch_xml
 from importer.merge import merge
 from importer.parse import ParseError, classify, clean_name, parse_allergens, parse_menu
+from importer.supabase import StoreError, Supabase, changed_records
 
 FIXTURE = (Path(__file__).parent / "fixtures/3198-2026-12-18.xml").read_bytes()
 
@@ -156,12 +157,31 @@ class Fetch(unittest.TestCase):
             self.assertEqual(len(calls), expected)
 
 
+class Database(unittest.TestCase):
+    def test_only_changes_are_sent(self):
+        first, _ = merge([], parse_menu(FIXTURE), "3198", "2026-12-18")
+        again, _ = merge(first, parse_menu(FIXTURE), "3198", "2026-12-18")
+        self.assertEqual(changed_records(first, again), [])
+        self.assertEqual(len(changed_records([], first)), len(first))
+
+    def test_half_configuration_is_refused(self):
+        with patch.dict("os.environ", {"SUPABASE_URL": "https://x", "SUPABASE_SECRET_KEY": ""}), self.assertRaises(StoreError):
+            Supabase.from_env()
+
+    def test_key_is_not_in_error(self):
+        def refuse(*_, **__):
+            raise urllib.error.HTTPError("u", 401, "x", Message(), io.BytesIO(b"nope"))
+        with self.assertRaises(StoreError) as caught:
+            Supabase("https://x", "sb_secret_abc", refuse).cafeterias()
+        self.assertNotIn("sb_secret_abc", str(caught.exception))
+
+
 class CommandLine(unittest.TestCase):
     def test_failure_keeps_saved_data(self):
         def broken(_):
             raise FetchError("výpadek")
         with tempfile.TemporaryDirectory() as folder, patch.object(cli, "today_in_prague", lambda: date(2026, 12, 18)), \
-                patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": ""}):
+                patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": "", "SUPABASE_URL": "", "SUPABASE_SECRET_KEY": ""}):
             state = Path(folder) / "menu.json"
             self.assertEqual(cli.main(["--state", str(state)], fetch=lambda _: FIXTURE), 0)
             before = json.loads(state.read_text(encoding="utf-8"))

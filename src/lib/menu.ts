@@ -23,3 +23,29 @@ export function requestedDate(search: string, today: string): string {
   const value = new URLSearchParams(search).get('datum');
   return value && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) ? value : today;
 }
+
+/** Řádek tabulky meals, jak ho vrací API. */
+export interface MealRow {
+  date: string;
+  kind: Meal['kind'] | 'dessert' | 'unknown';
+  number: number;
+  name: string;
+  original_name: string;
+  allergens: Meal['allergens'];
+}
+
+export function groupByDate(rows: MealRow[]): MenuDay[] {
+  const days = new Map<string, MenuDay>();
+  for (const row of rows) {
+    // Neznámý druh na web nepatří, dokud ho někdo nezařadí.
+    if (row.kind === 'unknown') continue;
+    const day = days.get(row.date) ?? { date: row.date, meals: [] };
+    day.meals.push({
+      slot: row.kind === 'main' ? row.number : null,
+      kind: row.kind === 'dessert' ? 'supplement' : row.kind,
+      name: row.name, originalName: row.original_name, allergens: row.allergens,
+    });
+    days.set(row.date, day);
+  }
+  return [...days.values()];
+}

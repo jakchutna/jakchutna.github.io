@@ -6,14 +6,21 @@
   <meta name="description" content="Přihlášení do JakChutná.">
   <meta property="og:title" content="Přihlášení | JakChutná">
   <meta name="robots" content="noindex">
+  <script type="module" src="/src/account.ts"></script>
 </head>
 <body>
   <!-- @header -->
   <main id="obsah" class="wrap">
-    <div class="notice">
-      <h1>Přihlášení</h1>
-      <p>Účty zatím připravujeme. Jídelníček si můžeš prohlížet i bez přihlášení.</p>
-      <a class="button" href="/">Zpět na dnešní oběd</a>
+    <div class="account">
+    <h1>Přihlášení</h1>
+    <form data-form="login">
+      <label>E-mail <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>Heslo <input name="password" type="password" autocomplete="current-password" required maxlength="72"></label>
+      <p class="form-status" data-status role="status"></p>
+      <button class="button">Přihlásit se</button>
+    </form>
+    <p><a href="/registrace/">Vytvořit účet</a></p>
+    <p><a href="/zapomenute-heslo/">Zapomenuté heslo</a></p>
     </div>
   </main>
   <!-- @footer -->

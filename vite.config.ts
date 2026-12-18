@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 
 const root = import.meta.dirname;
-const pages = ['index', '404', 'archiv/index', 'statistiky/index', 'prihlaseni/index', 'hodnoceni/index'];
+const pages = ['index', '404', 'archiv/index', 'statistiky/index', 'prihlaseni/index', 'registrace/index', 'zapomenute-heslo/index', 'nove-heslo/index', 'ucet/index', 'hodnoceni/index'];
 
 /** Vloží společnou hlavičku, patičku a metadata přímo do statického HTML. */
 function partials(): Plugin {

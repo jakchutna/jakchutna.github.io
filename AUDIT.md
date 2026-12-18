@@ -15,7 +15,19 @@
 - Automatické spouštění dvakrát denně a kontrola testů při každém nahrání.
 - Ověřeno na GitHubu: strava.cz ze serverů GitHubu odpovídá; druhý ruční běh načetl stav z prvního a všech 21 záznamů nechal beze změny.
 
+### Fáze 3: databáze a účty (18. 12. 2026, zatím jen místně)
+- Schéma s RLS na všech tabulkách a 41 testů přístupových práv.
+- Registrace s potvrzením e-mailu, přihlášení, odhlášení, obnova hesla, změna přezdívky. Celý postup vyzkoušen v Chromu s místní Supabase.
+- Importér zapisuje do databáze v jedné transakci. Vyzkoušeno: opakování bez duplicit, výměna jídla a jeho návrat se stejným id, zápis chyby.
+- Úvodní stránka čte jídelníček z databáze. Bez nastavení ukazuje označenou ukázku.
+
 ## Rozhodnutí
+- Registrace e-mailem a heslem. Přihlášení přes Google zatím není.
+- Přezdívka: 3 až 20 znaků, česká písmena povolená, změna nejvýš jednou za den, názvy jako „admin“ vyhrazené.
+- Limity v databázi: 20 nových recenzí a 10 nahlášení za hodinu na uživatele. Hodnotit jde jen hlavní jídlo, které se už vydávalo.
+- Chyby importu jsou ve sloupci `import_runs.issues`, samostatná tabulka nebyla potřeba.
+- Tabulka opakovaných jídel (`dishes`) přijde až s párováním ve fázi 5; jde doplnit zpětně.
+- Nikdo zatím není správce. Prvního přidá provozovatel ručně v SQL.
 - Neznámý druh jídla se uloží jako „unknown“ a zapíše mezi problémy; nikdy se nehádá.
 - Šablony a oznámení se poznají podle celého názvu, ne podle části textu.
 - Název podobný alespoň z 90 % je oprava a záznam si nechá id. Jinak jde o nové jídlo a staré se označí jako stažené.
@@ -29,15 +41,17 @@
 - „Dnes“ se počítá podle pražského času.
 
 ## Známé problémy
-- GitHub po prvním nahrání sám zapnul Pages ze zdrojových souborů větve main. Web takto nefunguje, správné nasazení (sestavený `dist/`) patří do fáze 7.
+- Skutečný projekt Supabase není založený, takže registrace ani pošta nejsou vyzkoušené mimo místní prostředí.
+- Uživatel si zatím nemůže sám smazat účet. Vyřešit před spuštěním spolu se stránkou o soukromí.
+- GitHub po prvním nahrání sám zapnul Pages ze zdrojových souborů větve main a přes API je odmítl vypnout. Web takto nefunguje, správné nasazení (sestavený `dist/`) patří do fáze 7.
 - Plánované spuštění podle času zatím neproběhlo, ověřeno je jen ruční.
-- Hodnocení a recenze jsou vymyšlené a web to uvádí. Před spuštěním se musí odstranit.
+- Ukázkový režim obsahuje vymyšlená hodnocení a web to uvádí. S připojenou databází se nepoužije.
 - Mezipaměť GitHubu i artefakty jsou dočasné (artefakty 90 dní). Trvalá historie začne až s databází ve fázi 3.
 - GitHub vypne plánované běhy po 60 dnech bez aktivity v repozitáři.
-- `sample-menu.json` vznikl jednorázovým skriptem. Web se na importovaná data napojí ve fázi 3.
+- `sample-menu.json` vznikl jednorázovým skriptem. Slouží jen ukázce.
 - `apple-touch-icon.png` a `og.png` jsou vykreslené z SVG jednorázově; po změně loga je nutné je obnovit.
 - Zkoušeno jen v Chromu.
 
 ## Zbývá
-- Fáze 3 databáze a účty, 4 hodnocení, 5 archiv a statistiky, 6 administrace, 7 testy a spuštění.
+- Dokončit fázi 3 se skutečným projektem Supabase, potom fáze 4 hodnocení, 5 archiv a statistiky, 6 administrace, 7 testy a spuštění.
 - Vyřešit: e-maily pro registraci, stránka o soukromí, souhlas nezletilých.

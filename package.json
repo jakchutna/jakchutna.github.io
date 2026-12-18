@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "db:start": "npx -y supabase@3.7.0 start -x studio,imgproxy,logflare,vector,edge-runtime,realtime,storage-api,supavisor,postgres-meta",
+    "db:stop": "npx -y supabase@3.7.0 stop",
+    "db:test": "npx -y supabase@3.7.0 test db"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
@@ -16,6 +19,7 @@
   },
   "dependencies": {
     "@fontsource-variable/gabarito": "^5.3.1",
-    "@fontsource-variable/schibsted-grotesk": "^5.3.1"
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.1"
   }
 }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <!-- @head -->
+  <title>Nové heslo | JakChutná</title>
+  <meta name="description" content="Nastavení nového hesla.">
+  <meta property="og:title" content="Nové heslo | JakChutná">
+  <meta name="robots" content="noindex">
+  <script type="module" src="/src/account.ts"></script>
+</head>
+<body>
+  <!-- @header -->
+  <main id="obsah" class="wrap">
+    <div class="account">
+    <h1>Nové heslo</h1>
+    <form data-form="new-password">
+      <label>Nové heslo <input name="password" type="password" autocomplete="new-password" required maxlength="72" minlength="8" aria-describedby="heslo-info"></label>
+      <p class="hint" id="heslo-info">Aspoň 8 znaků.</p>
+      <p class="form-status" data-status role="status"></p>
+      <button class="button">Uložit heslo</button>
+    </form>
+    </div>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

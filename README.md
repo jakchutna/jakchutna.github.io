@@ -3,7 +3,7 @@
 Česká webová aplikace pro hodnocení obědů ve školní jídelně (strava.cz, zařízení 3198).
 Cílová adresa: https://jakchutna.github.io
 
-**Stav:** fáze 6 (správa). Import zapisuje do skutečné databáze, web zatím není nasazený.
+**Stav:** fáze 7 (spuštění a závěrečné testy).
 
 ## Spuštění
 
@@ -80,6 +80,21 @@ Roli odebereš příkazem `delete from public.user_roles where user_id = …`. W
 
 ## Nasazení
 
-Nasazení na GitHub Pages se nastaví ve fázi 7. Přihlašovací údaje patří jen do GitHub Secrets, nikdy do repozitáře.
+Každé nahrání do větve `main` spustí testy webu, importéru a databáze. Když projdou, web se sám zveřejní na GitHub Pages (`.github/workflows/ci.yml`).
+
+V Settings > Secrets and variables > Actions musí být:
+
+- proměnná `SUPABASE_URL`
+- proměnná `SUPABASE_PUBLISHABLE_KEY` (veřejný klíč `sb_publishable_…`)
+- tajný údaj `SUPABASE_SECRET` (klíč `sb_secret_…`, používá ho jen import)
+
+V Settings > Pages musí být zdroj „GitHub Actions“.
+
+## Údržba
+
+- **Změna databáze:** přidej nový soubor do `supabase/migrations/`, vyzkoušej `npm run db:test` a nahraj ho příkazem `npx supabase@3.7.0 db push --remote`. Už nahrané soubory neupravuj.
+- **Import se zastavil:** správa na to upozorní po 36 hodinách. GitHub vypíná plánované běhy po 60 dnech bez aktivity v repozitáři; znovu je zapneš v záložce Actions.
+- **Databáze usnula:** bezplatný projekt se může po týdnu bez provozu pozastavit. Obnovíš ho v administraci Supabase.
+- **Záloha:** bezplatný tarif ji nedělá za tebe. Jednou za měsíc spusť `npx supabase@3.7.0 db dump --remote --data-only -f zaloha.sql` a soubor ulož mimo repozitář, obsahuje e-maily uživatelů.
 
 Písma Gabarito a Schibsted Grotesk mají licenci SIL OFL.

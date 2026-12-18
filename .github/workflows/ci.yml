@@ -1,4 +1,4 @@
-name: Kontrola
+name: Kontrola a nasazení
 
 on:
   push:
@@ -20,7 +20,23 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Bez nastavení databáze by se zveřejnila ukázka s vymyšlenými recenzemi.
+      - name: Zkontrolovat nastavení databáze
+        if: github.event_name == 'push'
+        env:
+          URL: ${{ vars.SUPABASE_URL }}
+          KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          case "$URL" in https://*) ;; *) echo "::error::Chybí proměnná SUPABASE_URL"; exit 1;; esac
+          case "$KEY" in sb_publishable_*) ;; *) echo "::error::SUPABASE_PUBLISHABLE_KEY musí být veřejný klíč"; exit 1;; esac
       - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push'
+        with:
+          path: dist
   importer:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -37,3 +53,21 @@ jobs:
       - uses: actions/checkout@v7
       - run: npx -y supabase@3.7.0 db start
       - run: npx -y supabase@3.7.0 test db
+  # Zveřejní se jen verze, která prošla všemi kontrolami.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [web, importer, database]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

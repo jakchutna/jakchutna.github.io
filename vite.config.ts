@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 
 const root = import.meta.dirname;
 const pages = ['index', '404', 'archiv/index', 'statistiky/index', 'prihlaseni/index', 'registrace/index', 'zapomenute-heslo/index', 'nove-heslo/index', 'ucet/index', 'hodnoceni/index', 'jidlo/index', 'soukromi/index', 'sprava/index'];
@@ -25,10 +25,24 @@ function partials(): Plugin {
   };
 }
 
-export default defineConfig({
+/** Stránky smí spouštět jen vlastní skripty a mluvit jen s naší databází. Ve vývoji by to blokovalo Vite. */
+function contentSecurityPolicy(supabaseUrl: string | undefined): Plugin {
+  const connect = supabaseUrl ? ` ${new URL(supabaseUrl).origin}` : '';
+  const policy = [
+    "default-src 'self'", "script-src 'self'", "style-src 'self'", "style-src-attr 'unsafe-inline'", "img-src 'self' data:",
+    `connect-src 'self'${connect}`, "object-src 'none'", "base-uri 'none'", "form-action 'self'",
+  ].join('; ');
+  return {
+    name: 'jakchutna-csp',
+    apply: 'build',
+    transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: policy }, injectTo: 'head-prepend' }],
+  };
+}
+
+export default defineConfig(({ mode }) => ({
   appType: 'mpa',
-  plugins: [partials()],
+  plugins: [partials(), contentSecurityPolicy(loadEnv(mode, root).VITE_SUPABASE_URL)],
   build: {
     rollupOptions: { input: pages.map((page) => resolve(root, `${page}.html`)) },
   },
-});
+}));

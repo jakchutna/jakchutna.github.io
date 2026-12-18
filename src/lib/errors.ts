@@ -7,6 +7,8 @@ const messages: Record<string, string> = {
   same_password: 'Nové heslo musí být jiné než to staré.',
   over_email_send_rate_limit: 'Poslali jsme moc e-mailů najednou. Zkus to za chvíli.',
   over_request_rate_limit: 'Moc pokusů najednou. Zkus to za pár minut.',
+  // Třeba když poštovní server odmítne odeslat e-mail.
+  unexpected_failure: 'Chyba je na naší straně, ne u tebe. Zkus to prosím později.',
   signup_disabled: 'Registrace jsou teď vypnuté.',
   otp_expired: 'Odkaz už neplatí. Nech si poslat nový.',
   session_not_found: 'Přihlášení vypršelo. Přihlas se znovu.',

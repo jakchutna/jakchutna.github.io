@@ -38,11 +38,18 @@
 - Stránka jídla ukazuje všechny dny, kdy se vařilo, a společný průměr. Hodnocení jednotlivých dnů zůstávají oddělená.
 - Opravy párování (spojit, oddělit, navrhnout podobná) jsou v databázi a smí je jen správce. Rozhraní je ve správě.
 
-### Fáze 6: správa (18. 12. 2026, zatím jen místně)
+### Fáze 6: správa (18. 12. 2026)
 - Nahlášení recenze s důvodem, na úvodní stránce i u jídla.
 - Správa: nahlášené a skryté recenze, import a jeho chyby, provozní čísla, párování jídel, jídelny.
 - Upozornění, když poslední úspěšný import je starší než 36 hodin.
 - 99 testů databáze; nahlášení a správa vyzkoušené v Chromu se čtyřmi různými pohledy (nepřihlášený, autor, čtenář, správce).
+
+### Fáze 7: spuštění (18. 12. 2026)
+- Web je zveřejněný na https://jakchutna.github.io. Nasazuje se sám, ale jen když projdou testy webu, importéru i databáze.
+- Na skutečné adrese prošlo 39 kontrol (13 stránek, 3 šířky): obsah, přetékání, přístupnost, chyby, patička.
+- Stejné sestavení vyzkoušeno ve Firefoxu, WebKitu (jádro Safari) a v napodobeném iPhonu.
+- Skutečná databáze odmítla nepřihlášenému všechny zápisy, neveřejné tabulky i funkce správy.
+- Stránky mají bezpečnostní pravidla (CSP): vlastní skripty a spojení jen s naší databází.
 
 ## Rozhodnutí
 - Recenze se skrývají, nemažou. Skrytou recenzi autor nemůže smazat a napsat znovu; zmizí jen se smazáním účtu.
@@ -74,17 +81,16 @@
 ## Známé problémy
 - Urážlivou přezdívku správce zatím nezmění přes web, jen v databázi.
 - Web zobrazuje jen jednu jídelnu; další jdou přidat a stahovat, ale ne prohlížet.
-- Schéma je od 18. 12. 2026 nahrané ve skutečném projektu Supabase (region eu-west-1) a přístup bez přihlášení je ověřený. Registrace, pošta a hodnocení jsou zatím vyzkoušené jen místně.
-- Text stránky Soukromí je návrh. Před spuštěním ho má zkontrolovat provozovatel, doplnit, kdo za web odpovídá, a vyřešit věk uživatelů.
-- GitHub po prvním nahrání sám zapnul Pages ze zdrojových souborů větve main a přes API je odmítl vypnout. Web takto nefunguje, správné nasazení (sestavený `dist/`) patří do fáze 7.
+- Schéma je od 18. 12. 2026 ve skutečném projektu Supabase (region eu-west-1) a přístup bez přihlášení je ověřený. Přihlášené části jsou zatím vyzkoušené jen místně.
+- Registrace na skutečném webu zatím nefunguje: poštovní server odmítá odesílatele (550 5.1.1). Je potřeba opravit přihlášení k SMTP a adresu webu v nastavení Supabase.
+- Stránka Soukromí uvádí jako provozovatele Dominika (bez příjmení). Potvrzení věku podle rozhodnutí provozovatele není; pravidla pro nezletilé nejsou probraná se školou.
 - Plánované spuštění podle času zatím neproběhlo, ověřeno je jen ruční.
 - Ukázkový režim obsahuje vymyšlená hodnocení a web to uvádí. S připojenou databází se nepoužije.
 - Artefakty importu na GitHubu vydrží 90 dní; trvalá historie je v databázi. Databáze na bezplatném tarifu zatím nemá vlastní zálohu.
 - GitHub vypne plánované běhy po 60 dnech bez aktivity v repozitáři.
 - `sample-menu.json` vznikl jednorázovým skriptem. Slouží jen ukázce.
 - `apple-touch-icon.png` a `og.png` jsou vykreslené z SVG jednorázově; po změně loga je nutné je obnovit.
-- Zkoušeno jen v Chromu.
+- Přihlášené části (účet, hodnocení, správa) jsou vyzkoušené jen v Chromu a s místní databází. Skutečný telefon zatím nikdo nezkusil.
 
 ## Zbývá
-- Vyzkoušet registraci a e-maily se skutečnou databází. Potom fáze 7 testy a spuštění.
-- Vyřešit: e-maily pro registraci, stránka o soukromí, souhlas nezletilých.
+- Opravit odesílání e-mailů, pak vyzkoušet registraci, obnovu hesla, hodnocení a správu na skutečném webu.

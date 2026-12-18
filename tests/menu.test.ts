@@ -63,6 +63,7 @@ test('řádky z databáze se složí po dnech a neznámé druhy se vynechají', 
 test('chyby jsou česky a neprozrazují původní text', () => {
   assert.equal(czechError({ code: 'invalid_credentials' }), 'E-mail nebo heslo nesedí.');
   assert.equal(czechError({ code: 'P0001', message: 'username_too_soon' }), 'Přezdívku jde změnit jen jednou za den.');
+  assert.match(czechError({ code: 'unexpected_failure', message: 'Error sending confirmation email' }), /na naší straně/);
   assert.match(czechError(new TypeError('Failed to fetch')), /Něco se nepovedlo/);
 });
 

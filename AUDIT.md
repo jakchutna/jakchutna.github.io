@@ -32,19 +32,28 @@
 - Schéma fází 3 a 4 je nahrané, import z GitHubu zapsal 21 jídel včetně dnešního a druhý běh nic nezdvojil.
 - Provozovatel nastavil vlastní SMTP, adresy webu a české texty e-mailů. Doručení e-mailu zatím není vyzkoušené.
 
-### Fáze 5: archiv, statistiky a opakovaná jídla (18. 12. 2026, zatím jen místně)
+### Fáze 5: archiv, statistiky a opakovaná jídla (18. 12. 2026)
 - Archiv s hledáním bez ohledu na diakritiku a procházením podle dne.
 - Statistiky: celkový průměr, rozložení hvězdiček, tři žebříčky, vývoj po měsících s tabulkou.
 - Stránka jídla ukazuje všechny dny, kdy se vařilo, a společný průměr. Hodnocení jednotlivých dnů zůstávají oddělená.
-- Opravy párování (spojit, oddělit, navrhnout podobná) jsou v databázi a smí je jen správce. Rozhraní přijde ve fázi 6.
+- Opravy párování (spojit, oddělit, navrhnout podobná) jsou v databázi a smí je jen správce. Rozhraní je ve správě.
+
+### Fáze 6: správa (18. 12. 2026, zatím jen místně)
+- Nahlášení recenze s důvodem, na úvodní stránce i u jídla.
+- Správa: nahlášené a skryté recenze, import a jeho chyby, provozní čísla, párování jídel, jídelny.
+- Upozornění, když poslední úspěšný import je starší než 36 hodin.
+- 99 testů databáze; nahlášení a správa vyzkoušené v Chromu se čtyřmi různými pohledy (nepřihlášený, autor, čtenář, správce).
 
 ## Rozhodnutí
+- Recenze se skrývají, nemažou. Skrytou recenzi autor nemůže smazat a napsat znovu; zmizí jen se smazáním účtu.
+- Rozhodnutí správce vyřídí všechna otevřená nahlášení dané recenze.
+- Nahlásit jde recenze s textem; samotné hvězdičky ne.
+- Číslo jídelny na strava.cz nejde po založení změnit.
 - Jídla se sama spojí jen při shodném názvu bez ohledu na velikost písmen, diakritiku a interpunkci. Podobné názvy se jen navrhnou.
 - Do žebříčku nejlepších a nejhorších patří jídlo aspoň se 3 hodnoceními; stejné jídlo není v obou.
 - Měsíc bez hodnocení graf přeruší, nekreslí se jako nula.
 - Z tlačítka u konkrétního jídla je toto jídlo ve výběru předvybrané, ale jde změnit.
 - Když se hodnocení nepodaří načíst, web to řekne. Neukáže „bez hodnocení“.
-- Nahlašování recenzí přijde ve fázi 6 spolu se správou nahlášení.
 - Registrace e-mailem a heslem. Přihlášení přes Google zatím není.
 - Přezdívka: 3 až 20 znaků, česká písmena povolená, změna nejvýš jednou za den, názvy jako „admin“ vyhrazené.
 - Limity v databázi: 20 nových recenzí a 10 nahlášení za hodinu na uživatele. Hodnotit jde jen hlavní jídlo, které se už vydávalo.
@@ -63,6 +72,8 @@
 - „Dnes“ se počítá podle pražského času.
 
 ## Známé problémy
+- Urážlivou přezdívku správce zatím nezmění přes web, jen v databázi.
+- Web zobrazuje jen jednu jídelnu; další jdou přidat a stahovat, ale ne prohlížet.
 - Schéma je od 18. 12. 2026 nahrané ve skutečném projektu Supabase (region eu-west-1) a přístup bez přihlášení je ověřený. Registrace, pošta a hodnocení jsou zatím vyzkoušené jen místně.
 - Text stránky Soukromí je návrh. Před spuštěním ho má zkontrolovat provozovatel, doplnit, kdo za web odpovídá, a vyřešit věk uživatelů.
 - GitHub po prvním nahrání sám zapnul Pages ze zdrojových souborů větve main a přes API je odmítl vypnout. Web takto nefunguje, správné nasazení (sestavený `dist/`) patří do fáze 7.
@@ -75,5 +86,5 @@
 - Zkoušeno jen v Chromu.
 
 ## Zbývá
-- Vyzkoušet registraci a e-maily se skutečnou databází. Potom fáze 6 administrace, 7 testy a spuštění.
+- Vyzkoušet registraci a e-maily se skutečnou databází. Potom fáze 7 testy a spuštění.
 - Vyřešit: e-maily pro registraci, stránka o soukromí, souhlas nezletilých.

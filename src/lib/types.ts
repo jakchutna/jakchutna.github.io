@@ -19,6 +19,7 @@ export interface Rating { average: number; count: number }
 export type ReviewSort = 'nejnovejsi' | 'nejstarsi' | 'nejlepsi' | 'nejhorsi';
 
 export interface Review {
+  id: string;
   mealId: string;
   username: string;
   stars: number;

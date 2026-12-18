@@ -50,7 +50,7 @@ export async function fetchReviews(mealIds: string[], options: { sort?: ReviewSo
     order: orders[options.sort ?? 'nejnovejsi'], limit: String(options.limit), offset: String(options.offset ?? 0),
   });
   return rows.map((r) => ({
-    mealId: r.meal_id, username: r.profiles.username, stars: r.stars, text: r.body ?? '',
+    id: r.id, mealId: r.meal_id, username: r.profiles.username, stars: r.stars, text: r.body ?? '',
     createdAt: r.created_at, edited: r.updated_at !== null,
   }));
 }

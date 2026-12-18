@@ -16,7 +16,7 @@ const sampleReviews: Review[] = ([
   ['knedlikova_vila', 5, 'Konečně pořádně ochucené. Přidal bych si klidně dvakrát.'],
   ['treti_lavice', 4, 'Maso dobré, těstoviny trochu rozvařené.'],
   ['hlad_po_telaku', 3, 'Ve 12:15 už bylo vlažné, jinak v pohodě.'],
-] as const).map(([username, stars, text]) => ({ mealId: sampleId, username, stars, text, createdAt: '2026-12-18T12:30:00Z', edited: false }));
+] as const).map(([username, stars, text]) => ({ id: '', mealId: sampleId, username, stars, text, createdAt: '2026-12-18T12:30:00Z', edited: false }));
 
 export async function loadMenu(today: string, date: string): Promise<MenuDay[]> {
   if (!IS_SAMPLE) return fetchMenu(today, date);

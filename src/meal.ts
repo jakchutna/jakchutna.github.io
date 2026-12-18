@@ -4,6 +4,7 @@ import { supabaseConfig } from './lib/config.ts';
 import { capitalize, longDate, pragueToday, shortDateTime } from './lib/dates.ts';
 import { esc } from './lib/html.ts';
 import { ratingLine, totalRating } from './lib/rating.ts';
+import { attachReports } from './lib/report.ts';
 import { reviewItem } from './lib/reviews.ts';
 import type { ReviewSort } from './lib/types.ts';
 
@@ -50,6 +51,7 @@ async function start(): Promise<void> {
   const select = root.querySelector('select')!;
   const more = root.querySelector<HTMLButtonElement>('.reviews button')!;
   const status = root.querySelector<HTMLElement>('.form-status')!;
+  attachReports(list as HTMLElement);
   let offset = 0;
   let request = 0;
   const load = async (reset: boolean) => {

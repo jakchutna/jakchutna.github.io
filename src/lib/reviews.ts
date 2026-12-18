@@ -33,6 +33,6 @@ export function reviewItem(review: Review, meals: Meal[] = []): string {
       <p>${stars(review.stars)}<span class="sr">${review.stars} z 5 hvězd</span> <b>${esc(review.username)}</b></p>
       <p class="hint"><time datetime="${esc(review.createdAt)}">${shortDateTime(review.createdAt)}</time>${review.edited ? ', upraveno' : ''}</p>
     </div>
-    <div>${meal ? `<p class="hint">${esc(capitalize(meal.name))}</p>` : ''}${review.text ? `<p class="reviews__text">${esc(review.text)}</p>` : '<p class="hint">Bez textu</p>'}</div>
+    <div>${meal ? `<p class="hint">${esc(capitalize(meal.name))}</p>` : ''}${review.text ? `<p class="reviews__text">${esc(review.text)}</p>` : '<p class="hint">Bez textu</p>'}${review.id && review.text ? `<button class="link hint" type="button" data-report="${esc(review.id)}" aria-label="Nahlásit recenzi od ${esc(review.username)}">Nahlásit</button>` : ''}</div>
   </li>`;
 }

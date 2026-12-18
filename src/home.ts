@@ -4,6 +4,7 @@ import { capitalize, longDate, pragueToday, shortDate, weekday } from './lib/dat
 import { esc } from './lib/html.ts';
 import { findDay, mains, nextDay, ofKind, relativeLabel, requestedDate } from './lib/menu.ts';
 import { ratingLine } from './lib/rating.ts';
+import { attachReports } from './lib/report.ts';
 import { reviewItem } from './lib/reviews.ts';
 import type { Meal, MenuDay } from './lib/types.ts';
 
@@ -106,6 +107,8 @@ function render(days: MenuDay[], date: string, day: MenuDay | undefined, reviews
     ${day ? tray(day, reviews) : missing(days, date)}
     ${day && reviews ? reviewList(day, reviews) : ''}`;
 }
+
+if (!IS_SAMPLE) attachReports(target);
 
 try {
   const date = requestedDate(location.search, today);

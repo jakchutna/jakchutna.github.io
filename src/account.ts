@@ -69,7 +69,7 @@ async function showMyReviews(client: NonNullable<typeof supabase>, userId: strin
     ${r.hidden_at ? '<p class="hint">Recenzi skryl správce, ostatní ji nevidí.</p>' : ''}
     <p class="my-reviews__actions">
       ${r.meals.active && !r.hidden_at ? `<a href="/hodnoceni/?datum=${r.meals.date}&amp;obed=${r.meals.number}">Upravit</a>` : ''}
-      <button class="link" type="button" data-delete="${esc(r.id)}" aria-label="Smazat hodnocení: ${esc(r.meals.name)}">Smazat</button>
+      ${r.hidden_at ? '' : `<button class="link" type="button" data-delete="${esc(r.id)}" aria-label="Smazat hodnocení: ${esc(r.meals.name)}">Smazat</button>`}
     </p>
   </li>`).join('')}</ul>`;
   box.querySelectorAll<HTMLButtonElement>('[data-delete]').forEach((button) => button.addEventListener('click', async () => {
@@ -169,6 +169,8 @@ async function start(client: NonNullable<typeof supabase>): Promise<void> {
       finish('Účet je smazaný', 'Smazali jsme i všechna tvoje hodnocení.');
     });
     account.hidden = false;
+    const { data: role } = await client.from('user_roles').select('role').eq('user_id', session.user.id).maybeSingle();
+    account.querySelector<HTMLElement>('[data-admin]')!.hidden = role?.role !== 'admin';
     await showMyReviews(client, session.user.id, account.querySelector('[data-my-reviews]')!);
   }
   if (problem) say(problem);

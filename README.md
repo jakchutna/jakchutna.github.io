@@ -3,7 +3,7 @@
 Česká webová aplikace pro hodnocení obědů ve školní jídelně (strava.cz, zařízení 3198).
 Cílová adresa: https://jakchutna.github.io
 
-**Stav:** fáze 5 (archiv a statistiky). Import zapisuje do skutečné databáze, web zatím není nasazený.
+**Stav:** fáze 6 (správa). Import zapisuje do skutečné databáze, web zatím není nasazený.
 
 ## Spuštění
 
@@ -52,6 +52,17 @@ Zkopíruj `.env.example` do `.env.local` a doplň `API_URL` a `PUBLISHABLE_KEY`,
 6. Dřívější jídla doplníš jednou příkazem `python3 -m importer --backfill data/menu.json` s proměnnými `SUPABASE_URL` a `SUPABASE_SECRET_KEY` v prostředí.
 
 Soubor `supabase/config.jsonc` je nastavený pro místní vývoj. Do skutečného projektu ho nenahrávej.
+
+## Správa
+
+Stránka `/sprava/` je jen pro správce; práva hlídá databáze. Správce se nejdřív normálně zaregistruje a provozovatel mu pak v Supabase (SQL Editor) přidá roli:
+
+```sql
+insert into public.user_roles (user_id, role)
+select id, 'admin' from auth.users where email = 'sem@patri.email';
+```
+
+Roli odebereš příkazem `delete from public.user_roles where user_id = …`. Web žádný výchozí účet ani heslo správce nemá.
 
 ## Struktura
 

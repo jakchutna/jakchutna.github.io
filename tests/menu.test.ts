@@ -86,7 +86,7 @@ test('po přihlášení se nejde přesměrovat na cizí web', () => {
 });
 
 test('recenze se vypisuje bezpečně', () => {
-  const html = reviewItem({ mealId: 'a', username: '<b>x', stars: 4, text: '<script>', createdAt: '2026-12-18T12:00:00Z', edited: true });
+  const html = reviewItem({ id: 'r1', mealId: 'a', username: '<b>x', stars: 4, text: '<script>', createdAt: '2026-12-18T12:00:00Z', edited: true });
   assert.ok(!html.includes('<script>') && !html.includes('<b>x') && html.includes('upraveno'));
 });
 

@@ -93,7 +93,7 @@ function form(client: NonNullable<typeof supabase>, date: string, home: [string,
     showVerdict();
     submit.textContent = current ? 'Uložit změny' : 'Odeslat hodnocení';
     submit.disabled = Boolean(current?.hidden_at);
-    remove.hidden = !current;
+    remove.hidden = !current || Boolean(current.hidden_at);
     if (current?.hidden_at) say('Tohle hodnocení skryl správce, upravit ho nejde.');
     else say(current ? 'Tohle jídlo už jsi hodnotil(a). Můžeš hodnocení upravit.' : '', 'ok');
   };
